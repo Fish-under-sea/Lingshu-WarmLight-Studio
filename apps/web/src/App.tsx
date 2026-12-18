@@ -1,0 +1,25 @@
+import { useEffect } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+import { AppShell } from "./components/shell/AppShell";
+import { ensureSeedTemplatesLoaded } from "./db/seed";
+import { useGatewayContext } from "./gateway/client";
+
+/** 路由表：页面在各自实现时注册到这里。 */
+export function App() {
+  const { runtimeMode } = useGatewayContext();
+
+  useEffect(() => {
+    ensureSeedTemplatesLoaded().catch((error: unknown) => {
+      console.error("[lingshu] 示例作品写入失败：", error);
+    });
+  }, []);
+
+  return (
+    <AppShell runtimeMode={runtimeMode}>
+      <Routes>
+        <Route path="/" element={<Navigate to="/create" replace />} />
+        <Route path="*" element={<Navigate to="/create" replace />} />
+      </Routes>
+    </AppShell>
+  );
+}
