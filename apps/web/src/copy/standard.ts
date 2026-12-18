@@ -142,5 +142,38 @@ export const STANDARD_COPY: CopyDict = {
       songwriting: { title: "顺口溜配乐", desc: "押韵歌词，可生成配乐或朗读" },
       sop: { title: "15 秒脚本", desc: "三段式拍摄指导 + 提词器" }
     }
+  },
+  slides: {
+    title: "竖屏海报",
+    subtitle: "生成多页滑动海报，点击文字即可修改，导出高清 PNG",
+    ideaLabel: "海报主题",
+    ideaPlaceholder: "例如：周末土猪肉特惠，买满 50 元送香葱",
+    generate: "生成海报",
+    regenerate: "重新生成",
+    needIdea: "请先描述海报主题",
+    ratioLabel: "比例",
+    ratioPortrait: "竖屏 9:16",
+    ratioLandscape: "横屏 16:9",
+    themeLabel: "主题",
+    themes: { festive_red: "喜庆红", gold_trust: "金字招牌", fresh_green: "生态绿", warm_orange: "烟火橙" },
+    previewLabel: "海报预览",
+    pageOf: (c, t) => `${c} / ${t}`,
+    editHint: "点击海报上的文字可以修改",
+    editTitle: "编辑这一页",
+    headlineLabel: "标题",
+    bodyLabel: "正文",
+    bodyHint: "每行一句，最多 6 行",
+    badgeLabel: "角标（可选）",
+    saveEdit: "保存修改",
+    reasonEdited: "修改文字",
+    reasonTheme: "切换样式",
+    emptyHint: "描述海报主题后点击「生成海报」",
+    exportCurrent: "导出当前页 PNG",
+    exportAll: "导出全部（ZIP）",
+    exporting: "导出中…",
+    exported: "已开始下载",
+    exportFailed: "导出失败，请重试",
+    longPressTitle: "保存图片",
+    longPressHint: "如果没有自动下载（例如在微信内），长按图片选择「保存到相册」。"
   }
 };

@@ -137,4 +137,37 @@ export interface CopyDict {
     toolsTitle: string;
     tools: Record<"copywriting" | "slides" | "songwriting" | "sop", { title: string; desc: string }>;
   };
+  slides: {
+    title: string;
+    subtitle: string;
+    ideaLabel: string;
+    ideaPlaceholder: string;
+    generate: string;
+    regenerate: string;
+    needIdea: string;
+    ratioLabel: string;
+    ratioPortrait: string;
+    ratioLandscape: string;
+    themeLabel: string;
+    themes: Record<"festive_red" | "gold_trust" | "fresh_green" | "warm_orange", string>;
+    previewLabel: string;
+    pageOf: (current: number, total: number) => string;
+    editHint: string;
+    editTitle: string;
+    headlineLabel: string;
+    bodyLabel: string;
+    bodyHint: string;
+    badgeLabel: string;
+    saveEdit: string;
+    reasonEdited: string;
+    reasonTheme: string;
+    emptyHint: string;
+    exportCurrent: string;
+    exportAll: string;
+    exporting: string;
+    exported: string;
+    exportFailed: string;
+    longPressTitle: string;
+    longPressHint: string;
+  };
 }

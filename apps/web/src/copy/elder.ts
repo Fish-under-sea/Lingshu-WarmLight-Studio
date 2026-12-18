@@ -142,5 +142,38 @@ export const ELDER_COPY: CopyDict = {
       songwriting: { title: "编顺口溜配乐", desc: "押韵好记，还能读给您听" },
       sop: { title: "15 秒拍抖音指导", desc: "一步一步教您拍，带大字提词器" }
     }
+  },
+  slides: {
+    title: "做手机海报 PPT",
+    subtitle: "几张图左右滑着看，点上面的字就能改，改好存到相册",
+    ideaLabel: "海报想说点啥",
+    ideaPlaceholder: "比如：周末土猪肉特价，买满 50 块送一把香葱",
+    generate: "帮我做海报",
+    regenerate: "不满意，重新做",
+    needIdea: "先说一句海报想说啥哦",
+    ratioLabel: "海报方向",
+    ratioPortrait: "抖音竖屏海报 (9:16)",
+    ratioLandscape: "电视/横屏展示 (16:9)",
+    themeLabel: "换个颜色",
+    themes: { festive_red: "喜庆开门红", gold_trust: "诚信金字招牌", fresh_green: "生态鲜果绿", warm_orange: "温暖烟火橙" },
+    previewLabel: "海报，左右滑着看",
+    pageOf: (c, t) => `第 ${c} 张，共 ${t} 张`,
+    editHint: "想改哪个字，直接点哪里",
+    editTitle: "改这一张的字",
+    headlineLabel: "大标题",
+    bodyLabel: "下面的小字",
+    bodyHint: "一行写一句",
+    badgeLabel: "角上的小标签（可以不写）",
+    saveEdit: "改好了",
+    reasonEdited: "改了字",
+    reasonTheme: "换了颜色",
+    emptyHint: "先说说海报想说啥，再点大按钮",
+    exportCurrent: "保存当前这页图片",
+    exportAll: "一键导出全部海报卡（直接发抖音图文）",
+    exporting: "正在做图片，请稍等…",
+    exported: "图片做好了，正在保存",
+    exportFailed: "没保存成功，再点一次试试",
+    longPressTitle: "存到相册",
+    longPressHint: "如果没有自动保存（比如在微信里），用手指按住图片不放，选「保存到相册」。"
   }
 };
