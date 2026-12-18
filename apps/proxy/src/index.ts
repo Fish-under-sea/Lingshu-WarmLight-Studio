@@ -5,6 +5,7 @@ import { bodyLimit } from "hono/body-limit";
 import { cors } from "hono/cors";
 import { PROXY_DEFAULT_PORT, BYOK_HEADERS, buildGatewayError } from "@lingshu/shared";
 import { redactMiddleware, safeLog } from "./middleware/redactLogger.js";
+import { chatRouter } from "./routes/chat.js";
 import { healthRouter } from "./routes/health.js";
 import { respondError } from "./upstream.js";
 
@@ -36,6 +37,7 @@ app.use(
 );
 
 app.route("/api/v1/health", healthRouter);
+app.route("/api/v1/chat", chatRouter);
 
 app.notFound((c) => c.json({ ok: false, errorCode: "BAD_REQUEST", messagePlainZh: "接口不存在", httpStatus: 404 }, 404));
 app.onError((error, c) => {
