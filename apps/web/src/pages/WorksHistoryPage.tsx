@@ -150,7 +150,7 @@ export function WorksHistoryPage() {
           </GlassButton>
         </GlassCard>
       ) : (
-        <ul className={cx("grid gap-3", !elderMode && "md:grid-cols-2 xl:grid-cols-3")}>
+        <ul className={cx("grid grid-cols-1 gap-3", !elderMode && "md:grid-cols-2 xl:grid-cols-3")}>
           {visible.map(({ project, preview, versionNumber }) => {
             const meta = KIND_META[project.moduleKind];
             const Icon = meta.icon;
