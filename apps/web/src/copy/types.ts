@@ -89,4 +89,26 @@ export interface CopyDict {
     linked: (storeName: string) => string;
     notLinked: string;
   };
+  copywriting: {
+    title: string;
+    subtitle: string;
+    toneLabel: string;
+    tones: Record<"shop_shout" | "douyin_live" | "wechat_group" | "craft_story", string>;
+    ideaLabel: string;
+    ideaPlaceholder: string;
+    generate: string;
+    regenerate: string;
+    resultTitle: string;
+    emptyHint: string;
+    revisionsLabel: string;
+    reviseFestive: string;
+    reviseShorter: string;
+    revisePromo: string;
+    editLabel: string;
+    saveEdit: string;
+    editSaved: string;
+    reasonGenerated: string;
+    reasonEdited: string;
+    needIdea: string;
+  };
 }

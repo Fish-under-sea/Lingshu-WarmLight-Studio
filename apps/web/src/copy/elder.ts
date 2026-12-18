@@ -89,5 +89,27 @@ export const ELDER_COPY: CopyDict = {
     nameRequired: "先写上店名招牌哦",
     linked: (name) => `已带上【${name}】招牌信息（点此修改）`,
     notLinked: "点此填一次自家店名，以后写词自动带上"
+  },
+  copywriting: {
+    title: "写宣传词",
+    subtitle: "挑一个说话的味道，AI 帮您写好，能直接念、能直接发",
+    toneLabel: "想用什么口气说",
+    tones: { shop_shout: "门店促销吆喝", douyin_live: "抖音真人口播", wechat_group: "微信群接龙团购", craft_story: "良心手艺故事" },
+    ideaLabel: "想宣传点啥",
+    ideaPlaceholder: "比如：店里今天新到了烟台大樱桃，买三斤送一斤",
+    generate: "帮我写宣传词",
+    regenerate: "不满意，再写一版",
+    resultTitle: "写好的宣传词",
+    emptyHint: "先说说想宣传点啥，再点上面的大按钮",
+    revisionsLabel: "想怎么改，点一下就行",
+    reviseFestive: "改得更喜庆热闹",
+    reviseShorter: "改短一点更好念",
+    revisePromo: "把优惠再突出点",
+    editLabel: "自己动手改几个字",
+    saveEdit: "改好了，保存",
+    editSaved: "保存好了，随时能回到上一版",
+    reasonGenerated: "AI 写的",
+    reasonEdited: "自己改的",
+    needIdea: "先说一句想宣传啥哦"
   }
 };

@@ -89,5 +89,27 @@ export const STANDARD_COPY: CopyDict = {
     nameRequired: "请先填写店铺名称",
     linked: (name) => `已关联：${name}`,
     notLinked: "填写店铺资料，生成内容会自动带上"
+  },
+  copywriting: {
+    title: "口播文案",
+    subtitle: "选择文风，一键生成可直接念出来、发出去的宣传词",
+    toneLabel: "文风",
+    tones: { shop_shout: "门店吆喝", douyin_live: "抖音口播", wechat_group: "社群团购", craft_story: "品牌故事" },
+    ideaLabel: "想宣传什么",
+    ideaPlaceholder: "描述商品、活动或卖点，例如：烟台樱桃到店，买三斤送一斤",
+    generate: "生成文案",
+    regenerate: "重新生成",
+    resultTitle: "文案",
+    emptyHint: "输入想宣传的内容后点击「生成文案」",
+    revisionsLabel: "快速改稿",
+    reviseFestive: "更热闹",
+    reviseShorter: "更精简",
+    revisePromo: "突出优惠",
+    editLabel: "手动修改",
+    saveEdit: "保存为新版本",
+    editSaved: "已保存为新版本",
+    reasonGenerated: "AI 生成",
+    reasonEdited: "手动修改",
+    needIdea: "请先描述想宣传的内容"
   }
 };
