@@ -8,6 +8,7 @@ import { CreateWorkbenchPage } from "./pages/CreateWorkbenchPage";
 import { MobileSlidesPage } from "./pages/MobileSlidesPage";
 import { SongwritingPage } from "./pages/SongwritingPage";
 import { DouyinSopPage } from "./pages/DouyinSopPage";
+import { WorksHistoryPage } from "./pages/WorksHistoryPage";
 import { StoreProfilePage } from "./pages/StoreProfilePage";
 
 /** 路由表：页面在各自实现时注册到这里。 */
@@ -29,6 +30,7 @@ export function App() {
         <Route path="/create/slides" element={<MobileSlidesPage />} />
         <Route path="/create/songwriting" element={<SongwritingPage />} />
         <Route path="/create/douyin-sop" element={<DouyinSopPage />} />
+        <Route path="/works" element={<WorksHistoryPage />} />
         <Route path="/store" element={<StoreProfilePage />} />
         <Route path="*" element={<Navigate to="/create" replace />} />
       </Routes>

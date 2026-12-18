@@ -225,4 +225,22 @@ export interface CopyDict {
     tipsTitle: string;
     tips: string[];
   };
+  works: {
+    title: string;
+    subtitle: string;
+    filterLabel: string;
+    filters: Record<"all" | "copywriting" | "mobile_slides" | "songwriting" | "douyin_15s_sop", string>;
+    kinds: Record<"workbench_bundle" | "copywriting" | "mobile_slides" | "songwriting" | "douyin_15s_sop", string>;
+    count: (n: number) => string;
+    updatedAt: (time: string) => string;
+    continueEdit: string;
+    deleteTitle: string;
+    deleteBody: (title: string) => string;
+    deleteConfirm: string;
+    deleted: string;
+    emptyTitle: string;
+    emptyBody: string;
+    emptyAction: string;
+    untitled: string;
+  };
 }

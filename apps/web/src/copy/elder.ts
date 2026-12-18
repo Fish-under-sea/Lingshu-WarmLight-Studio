@@ -234,5 +234,23 @@ export const ELDER_COPY: CopyDict = {
     reasonEdited: "改了台词",
     tipsTitle: "拍之前看一眼",
     tips: ["手机竖着拿，先把镜头擦干净", "站到亮堂的地方，脸要照亮", "两只胳膊夹紧，手就不抖了", "一开头就拍最好看的东西"]
+  },
+  works: {
+    title: "我做过的",
+    subtitle: "做过的东西都存在这台手机里，随时能接着改",
+    filterLabel: "看哪一种",
+    filters: { all: "全部", copywriting: "宣传词", mobile_slides: "海报", songwriting: "顺口溜", douyin_15s_sop: "拍视频" },
+    kinds: { workbench_bundle: "一整套", copywriting: "宣传词", mobile_slides: "海报", songwriting: "顺口溜", douyin_15s_sop: "拍视频教程" },
+    count: (n) => `一共 ${n} 个`,
+    updatedAt: (time) => `${time} 改过`,
+    continueEdit: "接着改",
+    deleteTitle: "真的要删掉吗？",
+    deleteBody: (title) => `「${title}」删了就找不回来了，里面的每一版都会没掉。`,
+    deleteConfirm: "确定删掉",
+    deleted: "删掉了",
+    emptyTitle: "还没做过东西",
+    emptyBody: "去「创作」那里说一句话，做好的东西会自动存到这里。",
+    emptyAction: "去做一个",
+    untitled: "没起名字的"
   }
 };

@@ -234,5 +234,23 @@ export const STANDARD_COPY: CopyDict = {
     reasonEdited: "修改台词",
     tipsTitle: "拍摄小贴士",
     tips: ["手机竖着拍，镜头擦干净", "靠窗或开灯，脸和商品要亮", "手肘贴身体，镜头更稳", "开头 3 秒就亮出最吸引人的画面"]
+  },
+  works: {
+    title: "作品库",
+    subtitle: "所有生成内容都保存在本机，可随时继续编辑",
+    filterLabel: "按类型筛选",
+    filters: { all: "全部", copywriting: "文案", mobile_slides: "海报", songwriting: "顺口溜", douyin_15s_sop: "拍摄脚本" },
+    kinds: { workbench_bundle: "整套素材", copywriting: "口播文案", mobile_slides: "竖屏海报", songwriting: "顺口溜配乐", douyin_15s_sop: "拍摄脚本" },
+    count: (n) => `共 ${n} 个作品`,
+    updatedAt: (time) => `更新于 ${time}`,
+    continueEdit: "继续编辑",
+    deleteTitle: "删除作品",
+    deleteBody: (title) => `确定删除「${title}」吗？它的所有版本和图片、音频都会一并删除，无法恢复。`,
+    deleteConfirm: "删除",
+    deleted: "已删除",
+    emptyTitle: "这里还没有作品",
+    emptyBody: "去创作页输入一句话，生成的内容会自动保存到这里。",
+    emptyAction: "开始创作",
+    untitled: "未命名作品"
   }
 };
