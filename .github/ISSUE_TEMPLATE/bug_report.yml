@@ -1,0 +1,60 @@
+name: 问题反馈
+description: 功能不正常、报错、显示错乱
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！**请勿在这里粘贴 API Key 或「配置口令」**——它们等同于你的账户密码。
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 使用方式
+      options:
+        - 安卓 App（APK）
+        - 网页 / PWA（手机）
+        - 网页 / PWA（电脑）
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 「设置」页底部或 Release 名称，例如 3.0.0
+      placeholder: 3.0.0
+  - type: input
+    id: device
+    attributes:
+      label: 设备与系统 / 浏览器
+      placeholder: 例如 小米 14 · 安卓 15；或 Windows 11 · Chrome 131
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 界面模式
+      multiple: true
+      options:
+        - 标准模式
+        - 长辈模式
+        - 深色
+        - 离线演示（未配置 Key）
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开「海报」页
+        2. 点「导出全部」
+        3. ……
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果与实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图或报错文字
+      description: 截图前请确认画面中没有 Key。

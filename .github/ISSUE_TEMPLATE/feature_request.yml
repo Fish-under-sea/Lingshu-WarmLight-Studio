@@ -1,0 +1,23 @@
+name: 功能建议
+description: 新能力、新模板、新的服务商预设，或者体验改进
+labels: [enhancement]
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 你是谁、在做什么宣传、卡在了哪一步
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望怎么解决
+    validations:
+      required: true
+  - type: checkboxes
+    id: elder
+    attributes:
+      label: 长辈模式
+      options:
+        - label: 这个建议也需要在长辈模式下可用（大字、大白话、语音优先）
