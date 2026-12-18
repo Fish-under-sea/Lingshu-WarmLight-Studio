@@ -111,5 +111,36 @@ export const ELDER_COPY: CopyDict = {
     reasonGenerated: "AI 写的",
     reasonEdited: "自己改的",
     needIdea: "先说一句想宣传啥哦"
+  },
+  create: {
+    title: "今天想宣传店里的什么好东西？",
+    ideaLabel: "说说想宣传点啥",
+    ideaPlaceholder: "直接打字，或者点上面大按钮说话。比如：店里今天新到了烟台树熟大樱桃，买三斤送一斤，帮我做一套发抖音的宣传词和海报！",
+    seedsLabel: "不知道说啥？点一个试试",
+    generateAll: "一键帮我生成全套宣传作品",
+    generatingAll: "AI 正在一起写，请稍等…",
+    needIdea: "先说一句想宣传啥哦",
+    resultsTitle: "帮您做好的东西",
+    copyCardTitle: "抖音口播宣传词",
+    coverCardTitle: "竖屏封面海报",
+    coverFallbackNote: "没填画图钥匙，先给您排了一张文字海报，一样能发",
+    sceneCardTitle: "商品配图",
+    sceneSkipped: "填了画图钥匙，这里就能画出好看的商品图",
+    storyboardCardTitle: "6 格傻瓜跟拍分镜卡",
+    shoot: "镜头怎么拍",
+    say: "嘴里念什么",
+    retryCard: "再做一次",
+    saveCard: "存到我的作品",
+    savedCard: "存好了",
+    saveAll: "全部存到我的作品",
+    savedAll: "整套都存好了，在「作品」里能找到",
+    openInTool: "接着改",
+    toolsTitle: "单独做一样",
+    tools: {
+      copywriting: { title: "写宣传词", desc: "说一句，帮您写好能念的词" },
+      slides: { title: "做手机海报 PPT", desc: "几张图左右滑，能存到相册" },
+      songwriting: { title: "编顺口溜配乐", desc: "押韵好记，还能读给您听" },
+      sop: { title: "15 秒拍抖音指导", desc: "一步一步教您拍，带大字提词器" }
+    }
   }
 };

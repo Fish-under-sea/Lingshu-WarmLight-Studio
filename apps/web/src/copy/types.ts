@@ -111,4 +111,30 @@ export interface CopyDict {
     reasonEdited: string;
     needIdea: string;
   };
+  create: {
+    title: string;
+    ideaLabel: string;
+    ideaPlaceholder: string;
+    seedsLabel: string;
+    generateAll: string;
+    generatingAll: string;
+    needIdea: string;
+    resultsTitle: string;
+    copyCardTitle: string;
+    coverCardTitle: string;
+    coverFallbackNote: string;
+    sceneCardTitle: string;
+    sceneSkipped: string;
+    storyboardCardTitle: string;
+    shoot: string;
+    say: string;
+    retryCard: string;
+    saveCard: string;
+    savedCard: string;
+    saveAll: string;
+    savedAll: string;
+    openInTool: string;
+    toolsTitle: string;
+    tools: Record<"copywriting" | "slides" | "songwriting" | "sop", { title: string; desc: string }>;
+  };
 }

@@ -111,5 +111,36 @@ export const STANDARD_COPY: CopyDict = {
     reasonGenerated: "AI 生成",
     reasonEdited: "手动修改",
     needIdea: "请先描述想宣传的内容"
+  },
+  create: {
+    title: "今天想宣传什么？",
+    ideaLabel: "一句话描述",
+    ideaPlaceholder: "描述商品、活动或卖点，例如：烟台樱桃到店，买三斤送一斤",
+    seedsLabel: "试试示例",
+    generateAll: "生成全套素材",
+    generatingAll: "正在并行生成…",
+    needIdea: "请先描述想宣传的内容",
+    resultsTitle: "生成结果",
+    copyCardTitle: "口播文案",
+    coverCardTitle: "9:16 封面海报",
+    coverFallbackNote: "未配置生图服务，已用排版海报代替",
+    sceneCardTitle: "商品氛围图",
+    sceneSkipped: "配置生图 Key 后可生成实拍风格配图",
+    storyboardCardTitle: "6 格拍摄分镜",
+    shoot: "镜头",
+    say: "台词",
+    retryCard: "重试",
+    saveCard: "存入作品",
+    savedCard: "已存入作品",
+    saveAll: "全部存入作品",
+    savedAll: "整套素材已存入作品",
+    openInTool: "继续编辑",
+    toolsTitle: "专项工具",
+    tools: {
+      copywriting: { title: "口播文案", desc: "4 种文风，支持快速改稿与撤销" },
+      slides: { title: "竖屏海报", desc: "多页滑动海报，导出 PNG 与 ZIP" },
+      songwriting: { title: "顺口溜配乐", desc: "押韵歌词，可生成配乐或朗读" },
+      sop: { title: "15 秒脚本", desc: "三段式拍摄指导 + 提词器" }
+    }
   }
 };
