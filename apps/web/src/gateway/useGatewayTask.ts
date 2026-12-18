@@ -4,7 +4,7 @@ import { toGatewayError } from "./client";
 
 /**
  * 包装一次网关调用：管理 loading、错误载荷与取消。
- * 组件卸载或重复调用时会中止上一次请求；所有异常都规整为 GatewayErrorPayload 交给 PlainErrorCard。
+ * 组件卸载、重复调用或调用 cancel() 时会中止上一次请求；所有异常都规整为 GatewayErrorPayload 交给 PlainErrorCard。
  */
 export function useGatewayTask<TArgs extends unknown[], TResult>(
   task: (signal: AbortSignal, ...args: TArgs) => Promise<TResult>
@@ -39,5 +39,12 @@ export function useGatewayTask<TArgs extends unknown[], TResult>(
 
   const clearError = useCallback(() => setError(null), []);
 
-  return { run, loading, error, clearError };
+  /** 主动中止当前请求（例如用户点「停止等待」）；中止不算错误，不弹错误卡。 */
+  const cancel = useCallback(() => {
+    controllerRef.current?.abort();
+    controllerRef.current = null;
+    setLoading(false);
+  }, []);
+
+  return { run, loading, error, clearError, cancel };
 }
