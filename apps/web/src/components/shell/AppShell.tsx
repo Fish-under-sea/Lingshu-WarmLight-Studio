@@ -1,22 +1,26 @@
 import { APP_BRAND_CONFIG } from "@lingshu/shared";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { useAppearance } from "../../theme/AppearanceContext";
 import { Glass, cx } from "../glass/Glass";
 import { BottomDock } from "./BottomDock";
 import { BrandMark } from "./BrandMark";
 import { RuntimeModeBadge, type RuntimeMode } from "./RuntimeModeBadge";
 import { SideRail } from "./SideRail";
+import { useAuroraDrift } from "./useAuroraDrift";
 
 /**
  * 应用外壳：背景光斑 + 顶栏（品牌 + 运行模式徽标）+ 响应式导航 + 主内容区。
  * <1024px 使用底部胶囊，≥1024px 使用左侧侧栏；长辈模式下主区在桌面端也收窄为单列（720px）。
  */
 export function AppShell({ runtimeMode, children }: { runtimeMode: RuntimeMode; children: ReactNode }) {
-  const { elderMode } = useAppearance();
+  const { elderMode, glassMode } = useAppearance();
+  const auroraRef = useRef<HTMLDivElement>(null);
+  // 光斑只在液态材质、非长辈模式下漂移（磨砂静止，实心与减少透明度时隐藏）
+  useAuroraDrift(auroraRef, glassMode === "liquid" && !elderMode);
 
   return (
     <>
-      <div className="ls-aurora" aria-hidden="true">
+      <div ref={auroraRef} className="ls-aurora" aria-hidden="true">
         <span />
         <span />
         <span />

@@ -33,10 +33,6 @@
 [data-elder="on"][data-glass="frost"] .lg-regular { --lg-alpha: 0.9; }
 [data-elder="on"][data-glass="frost"] .lg-thick { --lg-alpha: 0.94; }
 
-[data-elder="on"] .ls-aurora > span {
-  animation: none;
-}
-
 /* 按压只给轻微反馈，不做回弹 */
 [data-elder="on"] .ls-press:active:not(:disabled) {
   transform: scale(0.985);

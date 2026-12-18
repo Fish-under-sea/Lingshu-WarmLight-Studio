@@ -32,8 +32,8 @@
   width: 70vmax;
   height: 70vmax;
   border-radius: 50%;
+  /* 低频漂移由 components/shell/useAuroraDrift.ts 每 250ms 写入 transform，不用 CSS 无限动画（原因见该文件） */
   will-change: transform;
-  animation: ls-aurora-drift 72s ease-in-out infinite alternate;
 }
 
 .ls-aurora > span:nth-child(1) {
@@ -46,30 +46,18 @@
   top: -20vmax;
   right: -26vmax;
   background: radial-gradient(circle at center, var(--aurora-2) 0%, transparent 60%);
-  animation-duration: 86s;
-  animation-delay: -20s;
 }
 
 .ls-aurora > span:nth-child(3) {
   bottom: -34vmax;
   left: 4vmax;
   background: radial-gradient(circle at center, var(--aurora-3) 0%, transparent 62%);
-  animation-duration: 64s;
-  animation-delay: -36s;
 }
 
 .ls-aurora > span:nth-child(4) {
   bottom: -24vmax;
   right: -14vmax;
   background: radial-gradient(circle at center, var(--aurora-4) 0%, transparent 60%);
-  animation-duration: 92s;
-  animation-delay: -12s;
-}
-
-@keyframes ls-aurora-drift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(6vmax, 4vmax, 0) scale(1.08); }
-  100% { transform: translate3d(-4vmax, 7vmax, 0) scale(0.96); }
 }
 
 /* ---------------- 玻璃基类 ---------------- */
@@ -186,7 +174,6 @@
 [data-glass="frost"] .lg-thin { --lg-alpha: 0.72; }
 [data-glass="frost"] .lg-regular { --lg-alpha: 0.8; }
 [data-glass="frost"] .lg-thick { --lg-alpha: 0.88; }
-[data-glass="frost"] .ls-aurora > span { animation: none; }
 
 /* ---------------- 三重实心退路 ---------------- */
 
@@ -224,9 +211,3 @@
   display: none;
 }
 
-/* 减少动态效果偏好：光斑静止 */
-@media (prefers-reduced-motion: reduce) {
-  .ls-aurora > span {
-    animation: none;
-  }
-}
