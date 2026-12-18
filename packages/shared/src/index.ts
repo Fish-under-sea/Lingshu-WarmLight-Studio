@@ -1,2 +1,6 @@
-// @lingshu/shared 聚合导出入口。各模块落地后在此逐一追加导出。
-export {};
+// @lingshu/shared 统一聚合导出入口
+export * from "./brand.js";
+export * from "./schema/index.js";
+export * from "./gateway/index.js";
+export * from "./templates/provenance.js";
+export * from "./templates/starter-seeds.js";
