@@ -1,6 +1,6 @@
 # 参与贡献
 
-欢迎提 issue 和 PR。动手前请先读 [v3 规格书](./docs/specs/v3-Lingshu-WarmLight-Studio-Spec.md)，它是需求的唯一事实来源。
+欢迎提 issue 和 PR。参与即表示同意遵守[行为准则](./CODE_OF_CONDUCT.md)。动手前请先读 [v3 规格书](./docs/specs/v3-Lingshu-WarmLight-Studio-Spec.md)，它是需求的唯一事实来源。
 
 ## 本地开发
 
