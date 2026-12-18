@@ -169,6 +169,8 @@ export interface CopyDict {
     exportFailed: string;
     longPressTitle: string;
     longPressHint: string;
+    shareTitle: string;
+    exportedNative: string;
   };
   song: {
     title: string;

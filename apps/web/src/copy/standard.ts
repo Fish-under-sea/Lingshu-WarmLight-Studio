@@ -174,7 +174,9 @@ export const STANDARD_COPY: CopyDict = {
     exported: "已开始下载",
     exportFailed: "导出失败，请重试",
     longPressTitle: "保存图片",
-    longPressHint: "如果没有自动下载（例如在微信内），长按图片选择「保存到相册」。"
+    longPressHint: "如果没有自动下载（例如在微信内），长按图片选择「保存到相册」。",
+    shareTitle: "保存或分享海报",
+    exportedNative: "已生成，可在分享面板中保存到相册或发送"
   },
   song: {
     title: "顺口溜配乐",

@@ -30,6 +30,7 @@ import { useGatewayContext } from "../gateway/client";
 import { useGatewayTask } from "../gateway/useGatewayTask";
 import { buildSlidesJsonPrompt } from "../prompts/cleanRoomPrompts";
 import { parseModelJson } from "../prompts/parseJson";
+import { isNativeApp, shareFileNative } from "../native/platform";
 import { useAppearance } from "../theme/AppearanceContext";
 
 const THEME_ORDER: SlideThemeId[] = ["festive_red", "gold_trust", "fresh_green", "warm_orange"];
@@ -198,9 +199,15 @@ export function MobileSlidesPage() {
     setExporting("page");
     try {
       const png = await renderSlidePng(node);
-      triggerDownload(png, `${fileStem}-${String(currentPage + 1).padStart(2, "0")}.png`);
-      setSavedImage(png);
-      toast(copy.slides.exported, "success");
+      const filename = `${fileStem}-${String(currentPage + 1).padStart(2, "0")}.png`;
+      if (isNativeApp()) {
+        // App 内：系统分享面板可直接保存到相册
+        if ((await shareFileNative({ filename, data: png, title: copy.slides.shareTitle })) === "shared") toast(copy.slides.exportedNative, "success");
+      } else {
+        triggerDownload(png, filename);
+        setSavedImage(png);
+        toast(copy.slides.exported, "success");
+      }
     } catch (error) {
       console.warn("[slides] 单页导出失败", error);
       toast(copy.slides.exportFailed, "warning");
@@ -216,8 +223,12 @@ export function MobileSlidesPage() {
     setExporting("all");
     try {
       const zip = await exportSlidesZip(nodes, fileStem);
-      triggerDownload(URL.createObjectURL(zip), `${fileStem}.zip`);
-      toast(copy.slides.exported, "success");
+      if (isNativeApp()) {
+        if ((await shareFileNative({ filename: `${fileStem}.zip`, data: zip, title: copy.slides.shareTitle })) === "shared") toast(copy.slides.exportedNative, "success");
+      } else {
+        triggerDownload(URL.createObjectURL(zip), `${fileStem}.zip`);
+        toast(copy.slides.exported, "success");
+      }
     } catch (error) {
       console.warn("[slides] ZIP 导出失败", error);
       toast(copy.slides.exportFailed, "warning");

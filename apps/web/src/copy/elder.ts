@@ -174,7 +174,9 @@ export const ELDER_COPY: CopyDict = {
     exported: "图片做好了，正在保存",
     exportFailed: "没保存成功，再点一次试试",
     longPressTitle: "存到相册",
-    longPressHint: "如果没有自动保存（比如在微信里），用手指按住图片不放，选「保存到相册」。"
+    longPressHint: "如果没有自动保存（比如在微信里），用手指按住图片不放，选「保存到相册」。",
+    shareTitle: "存到相册或发给别人",
+    exportedNative: "图片做好了，在弹出来的框里选「保存」或发给微信好友"
   },
   song: {
     title: "编顺口溜配音乐",
