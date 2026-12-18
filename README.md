@@ -1,5 +1,9 @@
 # 灵枢-暖光工坊 · Lingshu WarmLight Studio
 
+[![CI](https://github.com/Fish-under-sea/Lingshu-WarmLight-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/Fish-under-sea/Lingshu-WarmLight-Studio/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Fish-under-sea/Lingshu-WarmLight-Studio)](https://github.com/Fish-under-sea/Lingshu-WarmLight-Studio/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
 > 一句话，生成整套宣传素材：口播文案、竖屏海报、顺口溜配乐、15 秒拍摄脚本。
 
 面向小商家、个体店主与自媒体新手的 AI 宣传素材工作台。默认是主流的**液态玻璃**界面（移动优先，桌面自适应）；在「设置」中打开**长辈模式**，即可切换为大字、高对比、大白话、语音优先的简化界面。
@@ -145,3 +149,5 @@ pnpm gen:icons         # 重新生成原创灯笼图标（PWA 图标 + 安卓启
 ## 许可证
 
 本项目以 [MIT License](./LICENSE) 开源。第三方依赖各自的许可证见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
+
+参与贡献请看 [CONTRIBUTING.md](./CONTRIBUTING.md)，安全问题请按 [SECURITY.md](./SECURITY.md) 私下报告，版本变化见 [CHANGELOG.md](./CHANGELOG.md)。
