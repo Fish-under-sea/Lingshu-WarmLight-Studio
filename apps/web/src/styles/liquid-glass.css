@@ -1,0 +1,222 @@
+/*
+ * 液态玻璃材质系统（净室自研）
+ * .lg 为基类，.lg-thin / .lg-regular / .lg-thick 为三档材质。
+ * 每块玻璃叠加 4 层效果：镜面渐变描边（::before）、内高光与发丝内环（box-shadow inset）、
+ * 底部焦散微光（::after）、双层悬浮阴影。
+ */
+
+:root,
+[data-theme="light"] {
+  --sheen: rgba(255, 255, 255, 0.42);
+  --sheen-stop: 46%;
+}
+
+[data-theme="dark"] {
+  --sheen: rgba(255, 255, 255, 0.07);
+  --sheen-stop: 40%;
+}
+
+/* ---------------- 背景：动态弥散光斑 ---------------- */
+
+.ls-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg-canvas);
+}
+
+.ls-aurora > span {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  will-change: transform;
+  animation: ls-aurora-drift 72s ease-in-out infinite alternate;
+}
+
+.ls-aurora > span:nth-child(1) {
+  top: -28vmax;
+  left: -18vmax;
+  background: radial-gradient(circle at center, var(--aurora-1) 0%, transparent 62%);
+}
+
+.ls-aurora > span:nth-child(2) {
+  top: -20vmax;
+  right: -26vmax;
+  background: radial-gradient(circle at center, var(--aurora-2) 0%, transparent 60%);
+  animation-duration: 86s;
+  animation-delay: -20s;
+}
+
+.ls-aurora > span:nth-child(3) {
+  bottom: -34vmax;
+  left: 4vmax;
+  background: radial-gradient(circle at center, var(--aurora-3) 0%, transparent 62%);
+  animation-duration: 64s;
+  animation-delay: -36s;
+}
+
+.ls-aurora > span:nth-child(4) {
+  bottom: -24vmax;
+  right: -14vmax;
+  background: radial-gradient(circle at center, var(--aurora-4) 0%, transparent 60%);
+  animation-duration: 92s;
+  animation-delay: -12s;
+}
+
+@keyframes ls-aurora-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vmax, 4vmax, 0) scale(1.08); }
+  100% { transform: translate3d(-4vmax, 7vmax, 0) scale(0.96); }
+}
+
+/* ---------------- 玻璃基类 ---------------- */
+
+.lg {
+  --lg-alpha: var(--glass-alpha-regular);
+  --lg-blur: 30px;
+  --lg-sat: 190%;
+  --lg-radius: var(--radius-card);
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--lg-radius);
+  background:
+    linear-gradient(180deg, var(--sheen) 0%, transparent var(--sheen-stop)),
+    rgb(var(--glass-tint) / var(--lg-alpha));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  box-shadow:
+    inset 0 1px 0 0 var(--inner-highlight),
+    inset 0 0 0 0.5px var(--hairline),
+    var(--shadow-contact),
+    var(--shadow-ambient);
+}
+
+/* 镜面渐变描边：抠成 1px 的环，光从左上方打来 */
+.lg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    var(--rim-strong) 0%,
+    var(--rim-weak) 34%,
+    transparent 52%,
+    var(--rim-weak) 70%,
+    var(--rim-edge) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* 底部焦散微光：光线穿过玻璃后在底边聚焦 */
+.lg::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 0;
+  height: 46%;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 60% 70% at 50% 100%, var(--caustic) 0%, transparent 70%);
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.lg-thin {
+  --lg-alpha: var(--glass-alpha-thin);
+  --lg-blur: 24px;
+  --lg-sat: 190%;
+}
+
+.lg-regular {
+  --lg-alpha: var(--glass-alpha-regular);
+  --lg-blur: 30px;
+  --lg-sat: 190%;
+}
+
+.lg-thick {
+  --lg-alpha: var(--glass-alpha-thick);
+  --lg-blur: 36px;
+  --lg-sat: 200%;
+}
+
+.lg-pill {
+  --lg-radius: 9999px;
+}
+
+/* 无阴影的嵌套玻璃（卡片内的二级表面） */
+.lg-flat {
+  box-shadow:
+    inset 0 1px 0 0 var(--inner-highlight),
+    inset 0 0 0 0.5px var(--hairline);
+}
+
+.lg-flat::after {
+  display: none;
+}
+
+/* ---------------- SVG 边缘折射（仅 Chromium + 液态材质 + 非长辈模式） ---------------- */
+
+[data-glass="liquid"][data-glass-engine="refract"][data-elder="off"] .lg[data-refract="on"] {
+  -webkit-backdrop-filter: var(--lg-refract-url) blur(var(--lg-blur)) saturate(var(--lg-sat));
+  backdrop-filter: var(--lg-refract-url) blur(var(--lg-blur)) saturate(var(--lg-sat));
+}
+
+/* ---------------- 材质档位：磨砂 ---------------- */
+
+[data-glass="frost"] .lg-thin { --lg-alpha: 0.72; }
+[data-glass="frost"] .lg-regular { --lg-alpha: 0.8; }
+[data-glass="frost"] .lg-thick { --lg-alpha: 0.88; }
+[data-glass="frost"] .ls-aurora > span { animation: none; }
+
+/* ---------------- 三重实心退路 ---------------- */
+
+/* 退路 1：浏览器不支持 backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lg {
+    background: var(--glass-solid);
+  }
+}
+
+/* 退路 2：系统开启「减少透明度」 */
+@media (prefers-reduced-transparency: reduce) {
+  .lg {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--glass-solid) !important;
+  }
+  .ls-aurora > span {
+    display: none;
+  }
+}
+
+/* 退路 3：设置页选择「实心省电」 */
+[data-glass="solid"] .lg {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: var(--glass-solid) !important;
+}
+
+[data-glass="solid"] .lg::after {
+  display: none;
+}
+
+[data-glass="solid"] .ls-aurora > span {
+  display: none;
+}
+
+/* 减少动态效果偏好：光斑静止 */
+@media (prefers-reduced-motion: reduce) {
+  .ls-aurora > span {
+    animation: none;
+  }
+}
