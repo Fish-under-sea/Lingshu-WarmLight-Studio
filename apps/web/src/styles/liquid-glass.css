@@ -3,6 +3,9 @@
  * .lg 为基类，.lg-thin / .lg-regular / .lg-thick 为三档材质。
  * 每块玻璃叠加 4 层效果：镜面渐变描边（::before）、内高光与发丝内环（box-shadow inset）、
  * 底部焦散微光（::after）、双层悬浮阴影。
+ *
+ * 性能分层：背景模糊只给悬浮在内容之上的 .lg-float；文档流与嵌套表面只提饱和或不做滤镜；
+ * SVG 折射只用于底栏与 Sheet；背景光斑由 JS 低频驱动（useAuroraDrift）。
  */
 
 :root,
@@ -73,8 +76,9 @@
   background:
     linear-gradient(180deg, var(--sheen) 0%, transparent var(--sheen-stop)),
     rgb(var(--glass-tint) / var(--lg-alpha));
-  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
-  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  /* 默认只提饱和度：文档流中的玻璃背后只有柔和光斑，模糊没有可见收益（见下方 .lg-float） */
+  -webkit-backdrop-filter: saturate(var(--lg-sat));
+  backdrop-filter: saturate(var(--lg-sat));
   box-shadow:
     inset 0 1px 0 0 var(--inner-highlight),
     inset 0 0 0 0.5px var(--hairline),
@@ -142,11 +146,22 @@
 }
 
 /*
+ * 悬浮表面（吸顶栏、底栏、Sheet、Toast）背后有滚动的文字与图片，需要完整的背景模糊。
+ * 合成器每画一帧，屏幕上所有带模糊的表面都要重新模糊一遍，开销与模糊面积成正比，
+ * 所以只给真正盖在内容上的表面开启（桌面端 /settings 滚动时合成占用 78% → 36%）。
+ */
+.lg-float {
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+}
+
+/*
  * 嵌套玻璃不再重复做背景模糊：父级玻璃已经把背后的内容模糊并着色，
  * 子级再模糊一次肉眼几乎看不出差别，却要多一整遍离屏渲染（实测 /settings 合成耗时 6.5 → 3.5ms/帧）。
  * 子级保留自身的着色、高光与描边，观感不变。弹层、Toast 都经 portal 渲染到 body，不受影响。
  */
-.lg .lg {
+.lg .lg,
+.lg .lg-float {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }

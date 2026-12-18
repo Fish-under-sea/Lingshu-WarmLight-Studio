@@ -53,6 +53,7 @@ export function Sheet({ open, onClose, title, closeLabel, children, footer, size
       <Glass
         as="section"
         material="thick"
+        floating
         refract={{ edge: 22, scale: 30 }}
         role="dialog"
         aria-modal="true"

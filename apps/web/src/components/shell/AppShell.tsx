@@ -34,6 +34,7 @@ export function AppShell({ runtimeMode, children }: { runtimeMode: RuntimeMode; 
           <Glass
             material="thin"
             pill
+            floating
             className={cx(
               "mx-auto flex min-h-tap flex-wrap items-center gap-x-3 gap-y-1 py-1.5 pl-2 pr-2",
               elderMode ? "max-w-[720px]" : "max-w-[var(--content-max)]"

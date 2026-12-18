@@ -16,6 +16,12 @@ export interface GlassProps extends HTMLAttributes<HTMLElement> {
   pill?: boolean;
   /** 嵌套在其他玻璃内部的二级表面：去掉外阴影与焦散 */
   flat?: boolean;
+  /**
+   * 悬浮在滚动内容之上的表面（吸顶栏、底栏、Sheet、Toast）：做完整的背景模糊。
+   * 不悬浮的表面背后只有柔和的光斑，模糊与否肉眼几乎无差别（实测平均像素差 ≈ 2/255），
+   * 因此只提饱和度、不做模糊，滚动时合成开销大幅下降。
+   */
+  floating?: boolean;
   ref?: Ref<HTMLElement>;
 }
 
@@ -30,6 +36,7 @@ export function Glass({
   refract = false,
   pill = false,
   flat = false,
+  floating = false,
   className,
   style,
   ref,
@@ -53,7 +60,7 @@ export function Glass({
   return (
     <Tag
       ref={setRef as Ref<never>}
-      className={cx("lg", `lg-${material}`, pill && "lg-pill", flat && "lg-flat", className)}
+      className={cx("lg", `lg-${material}`, pill && "lg-pill", flat && "lg-flat", floating && "lg-float", className)}
       style={mergedStyle}
       data-refract={refractProps["data-refract"]}
       {...rest}

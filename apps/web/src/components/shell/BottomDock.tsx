@@ -22,6 +22,7 @@ export function BottomDock() {
         as="nav"
         material="thin"
         pill
+        floating
         refract={{ edge: 16, scale: 24 }}
         aria-label={copy.nav.ariaLabel}
         className="pointer-events-auto w-full max-w-md p-1.5"

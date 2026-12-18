@@ -47,6 +47,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               key={item.id}
               material="thick"
               pill
+              floating
               role="status"
               className={cx("ls-anim-pop flex max-w-md items-center gap-2 px-4 py-2.5 text-body font-semibold text-ink")}
             >
