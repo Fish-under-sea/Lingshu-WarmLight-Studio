@@ -10,12 +10,14 @@
 - 🔑 **BYOK**：Key 只存在本机浏览器，经本地无状态代理逐次透传，不记录、不落盘
 - 📴 **离线演示模式**：未配置 Key 时自动使用内置示例，所有示例结果都带「内置示例」角标
 - 📱 **PWA**：可安装到主屏，静态资源离线可用（携带 Key 的 `/api` 请求永不缓存）
+- 🤖 **安卓 App**：Capacitor 打包的原生 APK，App 内直连服务商、无需代理；导出海报走系统分享，返回键先关弹层再后退
 
 ## 目录结构
 
 ```
 apps/
   web/      React 19 + Vite 6 + Tailwind 3 PWA（端口 5173）
+    android/  Capacitor 8 安卓工程（cap add android 生成，图标由 gen-icons 绘制）
   proxy/    Hono 无状态 BYOK 代理（端口 8787）
 packages/
   shared/   前后端共享的类型、Zod 校验、网关契约、错误码、服务商预设、种子模板
@@ -59,6 +61,48 @@ pnpm --filter @lingshu/web preview          # 预览前端（4173，/api 同样�
 | `LINGSHU_PROXY_TARGET` | web 的 `/api` 转发目标（完整 URL，优先于端口） | `http://127.0.0.1:8787` |
 | `VITE_LINGSHU_PROXY_BASE` | 前端请求代理的基础路径（前后端分域部署时使用） | `/api/v1` |
 
+## 安卓 App（APK）
+
+直接下载：到 [Releases](https://github.com/Fish-under-sea/Lingshu-WarmLight-Studio/releases) 下载 `lingshu-warmlight-<版本>.apk`，在手机上允许「安装未知来源应用」后安装（安卓 7.0 及以上）。
+
+与网页版的区别：
+
+- **App 内直连**：构建时 `VITE_LINGSHU_TRANSPORT=direct`（见 `apps/web/.env.native`），由 App 经原生 HTTP（CapacitorHttp，不受浏览器跨域限制）直接请求你选择的服务商，**不需要也不经过** `apps/proxy`。Key 仍只保存在本机，并且已关闭系统云备份与设备迁移。
+- **导出**：海报 PNG / ZIP 写入 App 缓存后调起系统分享面板，可直接发微信或存到相册 / 文件。
+- **语音**：安卓 WebView 不提供 Web Speech API，App 内的语音输入与朗读会按设备能力自动隐藏或降级，其余流程照常（直接打字、复制文本即可）。
+- 不注册 Service Worker（资源本来就打包在 App 内）。
+
+### 自行构建
+
+环境要求：JDK 21、Android SDK（`platforms;android-36`、`build-tools;35.0.0`、`platform-tools`），并设置 `ANDROID_HOME`。
+
+```bash
+pnpm install
+pnpm android:apk     # build:native → cap sync android → gradlew assembleRelease
+# 产物：apps/web/android/app/build/outputs/apk/release/app-release.apk
+```
+
+发布签名：生成一次密钥库，并把下面的配置文件放在**仓库外**：
+
+```bash
+keytool -genkeypair -keystore ~/lingshu-release.jks -storetype PKCS12 \
+  -alias lingshu -keyalg RSA -keysize 4096 -validity 10950
+```
+
+```properties
+# ~/lingshu-keystore.properties（切勿提交）
+storeFile=/绝对路径/lingshu-release.jks
+storePassword=…
+keyAlias=lingshu
+keyPassword=…
+```
+
+```bash
+LINGSHU_SIGNING_PROPERTIES=~/lingshu-keystore.properties pnpm android:apk
+```
+
+未提供签名配置时，release 产物不签名，无法直接安装。版本号取自 `apps/web/package.json`（`3.0.0` → versionCode `30000`）。**请务必备份密钥库**：丢失后已安装的用户将无法覆盖升级。
+
 ## 配置 AI 服务（BYOK）
 
 进入「设置 → AI 服务」，为每类能力选择服务商并填写自己的 API Key：
@@ -81,7 +125,7 @@ pnpm verify:license    # 零 AGPL / GPL、禁用词、硬编码密钥、空 catc
 pnpm verify:contrast   # 液态玻璃最坏光斑背景下的 WCAG 对比度（12 种外观组合，107 项）
 pnpm typecheck         # 全部包 TypeScript 严格模式
 pnpm verify:all        # 以上全部 + 构建
-pnpm gen:icons         # 重新生成原创灯笼图标（apps/web/public/icons）
+pnpm gen:icons         # 重新生成原创灯笼图标（PWA 图标 + 安卓启动图标 / 自适应图标 / 启动页）
 ```
 
 ## 演示手册（3 分钟）
