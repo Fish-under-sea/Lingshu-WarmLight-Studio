@@ -22,7 +22,6 @@ export function SideRail() {
     <Glass
       as="aside"
       material="regular"
-      refract={{ edge: 20, scale: 28 }}
       className="fixed bottom-4 left-4 top-4 z-40 hidden flex-col p-4 lg:flex"
       style={{ width: "var(--side-rail-w)" }}
     >

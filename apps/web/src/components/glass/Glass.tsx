@@ -7,7 +7,11 @@ type GlassTag = "div" | "section" | "nav" | "aside" | "header" | "article" | "fo
 export interface GlassProps extends HTMLAttributes<HTMLElement> {
   as?: GlassTag;
   material?: GlassMaterial;
-  /** 是否启用 SVG 边缘折射（只建议用于大面积表面：卡片、导航、Sheet） */
+  /**
+   * 是否启用 SVG 边缘折射。只用于悬浮在滚动内容之上的表面（底栏、侧栏、Sheet）：
+   * 那里背后有文字图片可被弯折，效果明显；文档流中的卡片背后只有光斑，不值得付出滤镜开销。
+   * 嵌套在其他玻璃内的表面不要开启。
+   */
   refract?: boolean | RefractionOptions;
   pill?: boolean;
   /** 嵌套在其他玻璃内部的二级表面：去掉外阴影与焦散 */

@@ -12,7 +12,11 @@ export interface GlassCardProps extends Omit<GlassProps, "title"> {
   padded?: boolean;
 }
 
-/** 标准卡片：玻璃表面 + 可选标题行。默认启用折射。 */
+/**
+ * 标准卡片：玻璃表面 + 可选标题行。
+ * 默认不折射：卡片在文档流中，背后只有柔和的光斑，折射几乎看不出来，
+ * 却要为每张卡片单独生成位移图与滤镜（作品库卡片越多越卡）。折射留给悬浮表面。
+ */
 export function GlassCard({
   title,
   subtitle,
@@ -20,7 +24,7 @@ export function GlassCard({
   badge,
   material = "regular",
   padded = true,
-  refract = true,
+  refract = false,
   className,
   children,
   ...rest

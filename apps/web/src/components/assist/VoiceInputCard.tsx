@@ -113,7 +113,7 @@ export function VoiceInputCard({ value, onChange, placeholder, label, rows = 4, 
   );
 
   return (
-    <Glass as="section" material="thick" refract className={cx("flex flex-col gap-3 p-4 sm:p-5", className)}>
+    <Glass as="section" material="thick" className={cx("flex flex-col gap-3 p-4 sm:p-5", className)}>
       {elderMode ? voiceButton : null}
       <label className="flex flex-col gap-2">
         <span className="text-label font-semibold text-ink-2">{label}</span>
