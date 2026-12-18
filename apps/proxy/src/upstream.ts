@@ -99,3 +99,61 @@ export async function callOpenAiChat(
   }
   return { ok: true, data: { text, model: result.data.model ?? credentials.model } };
 }
+
+/* ---------------- 阿里云百炼（DashScope）异步任务 ---------------- */
+
+export type DashScopeTaskStatus = "PENDING" | "RUNNING" | "SUCCEEDED" | "FAILED" | "CANCELED" | "UNKNOWN";
+
+export interface DashScopeTaskOutput {
+  task_id?: string;
+  task_status?: DashScopeTaskStatus;
+  results?: Array<{ url?: string; code?: string; message?: string }>;
+  video_url?: string;
+  code?: string;
+  message?: string;
+}
+
+interface DashScopeEnvelope {
+  output?: DashScopeTaskOutput;
+  code?: string;
+  message?: string;
+}
+
+/** 提交 DashScope 异步任务（X-DashScope-Async: enable），返回 task_id。 */
+export async function dashscopeSubmit(
+  credentials: ByokEndpointCredentials,
+  servicePath: string,
+  payload: Record<string, unknown>
+): Promise<UpstreamResult<string>> {
+  const result = await fetchUpstreamJson<DashScopeEnvelope>(`${credentials.baseUrl}${servicePath}`, {
+    method: "POST",
+    headers: { ...bearerHeaders(credentials.apiKey), "X-DashScope-Async": "enable" },
+    body: JSON.stringify({ model: credentials.model, ...payload })
+  });
+  if (!result.ok) return result;
+  const taskId = result.data.output?.task_id;
+  if (!taskId) return { ok: false, error: toPlainGatewayError(502, JSON.stringify(result.data)) };
+  return { ok: true, data: taskId };
+}
+
+/** 查询 DashScope 任务状态。FAILED 状态按返回的 code / message 映射为大白话错误。 */
+export async function dashscopeGetTask(
+  credentials: ByokEndpointCredentials,
+  taskId: string
+): Promise<UpstreamResult<DashScopeTaskOutput>> {
+  const result = await fetchUpstreamJson<DashScopeEnvelope>(
+    `${credentials.baseUrl}/tasks/${encodeURIComponent(taskId)}`,
+    { method: "GET", headers: bearerHeaders(credentials.apiKey) },
+    15_000
+  );
+  if (!result.ok) return result;
+  const output = result.data.output ?? {};
+  if (output.task_status === "FAILED" || output.task_status === "CANCELED") {
+    return { ok: false, error: toPlainGatewayError(500, JSON.stringify({ code: output.code, message: output.message })) };
+  }
+  return { ok: true, data: output };
+}
+
+export function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
