@@ -3,6 +3,8 @@
  * isDemoSample 是反幻觉字段：显式区分离线示例与真实 AI 产出。
  */
 
+import { z } from "zod";
+
 export interface TenantScope {
   tenantId: string;
   workspaceId: string;
@@ -148,3 +150,77 @@ export interface WorkbenchBundlePayload {
   coverImageAssetId?: string;
   sceneImageAssetId?: string;
 }
+
+/* ------------------------------------------------------------------ */
+/* Zod 运行时校验器：用于校验 AI 返回的 JSON、导入的数据以及本地表单 */
+/* ------------------------------------------------------------------ */
+
+
+const nonEmpty = z.string().trim().min(1);
+
+export const TenantScopeSchema = z.object({
+  tenantId: nonEmpty,
+  workspaceId: nonEmpty
+});
+
+export const StoreProfileSchema = TenantScopeSchema.extend({
+  storeProfileId: nonEmpty,
+  storeName: z.string().trim().max(40),
+  businessCategory: z.string().trim().max(60),
+  sellingPoints: z.array(z.string().trim().max(80)).max(8),
+  promoOfferText: z.string().trim().max(120),
+  addressAndContact: z.string().trim().max(120),
+  autoInjectToPrompts: z.boolean(),
+  updatedAt: nonEmpty,
+  schemaVersion: z.literal(1)
+});
+
+export const SlidePageItemSchema = z.object({
+  pageIndex: z.number().int().min(0),
+  layoutKind: z.enum(["cover", "bullets", "story_quote", "promo_price", "contact_cta"]),
+  headline: nonEmpty.max(40),
+  bodyLines: z.array(z.string().trim().max(60)).max(6),
+  highlightBadge: z.string().trim().max(16).optional()
+});
+
+export const SlideDeckPayloadSchema = z.object({
+  aspectRatio: z.enum(["9:16", "16:9"]),
+  themeId: z.enum(["festive_red", "gold_trust", "fresh_green", "warm_orange"]),
+  slides: z.array(SlidePageItemSchema).min(1).max(8)
+});
+
+/** AI 只负责产出页面内容；比例与主题由界面决定。 */
+export const SlideListFromModelSchema = z.object({
+  slides: z.array(SlidePageItemSchema).min(1).max(8)
+});
+
+export const DouyinStoryboardFrameSchema = z.object({
+  frameIndex: z.number().int().min(0),
+  timeRangeLabel: nonEmpty.max(20),
+  whatToShootZh: nonEmpty.max(120),
+  whatToSayZh: nonEmpty.max(120),
+  visualPrompt: z.string().trim().max(200).optional(),
+  previewAssetId: z.string().optional()
+});
+
+export const DouyinStoryboardSchema = z.object({
+  frames: z.array(DouyinStoryboardFrameSchema).min(3).max(6)
+});
+
+export const JingleFromModelSchema = z.object({
+  lyricsZh: nonEmpty.max(400),
+  musicStylePromptZh: nonEmpty.max(200)
+});
+
+export const ProjectRecordSchema = TenantScopeSchema.extend({
+  projectId: nonEmpty,
+  storeProfileId: z.string().optional(),
+  moduleKind: z.enum(["workbench_bundle", "copywriting", "mobile_slides", "songwriting", "douyin_15s_sop"]),
+  titleZh: nonEmpty,
+  rawUserIdea: z.string(),
+  activeDraftVersionId: z.string(),
+  isDemoSample: z.boolean(),
+  createdAt: nonEmpty,
+  updatedAt: nonEmpty,
+  schemaVersion: z.literal(1)
+});
