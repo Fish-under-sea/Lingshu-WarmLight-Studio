@@ -125,6 +125,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* 画布底色放在 html 上：body 保持透明，固定定位的光斑层（z-index: -1）才不会被 body 背景盖住 */
+  background: var(--bg-canvas);
 }
 
 body {
@@ -134,7 +136,7 @@ body {
   font-size: var(--fs-body);
   line-height: var(--lh-reading);
   color: var(--text-primary);
-  background: var(--bg-canvas);
+  background: transparent;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
