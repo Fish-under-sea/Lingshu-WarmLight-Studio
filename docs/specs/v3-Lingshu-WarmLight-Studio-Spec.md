@@ -120,7 +120,9 @@ node scripts/check-contrast.mjs
 
 - 底色：浅色 `#EEF0F6`，深色 `#07080D`。
 - 4 个大面积径向光斑：暖橙 `#FF8A3D`、霞粉 `#FF5FA2`、天青 `#38BDF8`、雾紫 `#8B5CF6`。浅色模式下 alpha 为 `0.38–0.55`，深色模式下为 `0.26–0.40`。光斑的饱和度要足够高，这样玻璃的模糊、折射与描边才看得出来。
-- 光斑以 `60–90s` 为周期缓慢漂移。在 `prefers-reduced-motion: reduce`、长辈模式、实心材质三种情况下静止。
+- 光斑以 `60–90s` 为周期缓慢漂移。在 `prefers-reduced-motion: reduce`、长辈模式、磨砂材质下静止，实心材质下隐藏。
+
+> 性能修订（v3.0.1）：漂移不用 CSS 无限动画，改由 `useAuroraDrift` 每 `250ms` 写一次 `transform`（每次位移 < 0.5px，肉眼无跳变），滚动期间及停止后 `200ms` 内暂停，页面隐藏时停表。原因：只要有 CSS 动画在跑，合成器就会逐帧出图，所有玻璃每帧都要重新模糊光斑，静止页面也持续占用合成线程（实测桌面端打满）。
 
 ### 2.3 三档玻璃材质
 
@@ -139,6 +141,11 @@ node scripts/check-contrast.mjs
 3. **底部焦散微光**：`::after` 在底部放一个椭圆径向渐变（alpha `≤ 0.18`），模拟光线穿过玻璃后在底边聚焦。
 4. **双层悬浮阴影**：一层近距离的接触阴影加一层远距离的环境阴影。
 
+**性能分层（v3.0.1 修订）**：合成器每画一帧，屏幕上所有带背景模糊的表面都要重新模糊，开销与模糊面积成正比。因此上表的「模糊」只用于**悬浮在滚动内容之上**的表面（`<Glass floating>` → `.lg-float`：吸顶栏、底栏、Sheet、Toast）。
+
+- 文档流中的玻璃（卡片、宫格、侧栏）背后只有柔和光斑，只做 `saturate(...)`，不做模糊。对比截图平均像素差 ≤ 2.8/255，肉眼无法分辨。
+- 嵌套在其他玻璃内的二级表面（`.lg .lg`）不做任何 `backdrop-filter`，父级已完成模糊与着色。
+
 ### 2.4 SVG 边缘折射（Chromium 渐进增强）
 
 > 实现修订（v3.0 落地时实测）：在 `backdrop-filter` 中引用的 SVG 滤镜**不支持** `primitiveUnits="objectBoundingBox"` 尺寸的 `feImage`，位移图不会随元素缩放。因此改为「每块玻璃一张按像素尺寸生成的位移图」。
@@ -151,7 +158,7 @@ node scripts/check-contrast.mjs
 - 只有当 `navigator.userAgentData.brands` 中包含 `Chromium` 时，才在根节点上设置 `data-glass-engine="refract"`；启用条件为 `[data-glass="liquid"][data-glass-engine="refract"][data-elder="off"] .lg[data-refract="on"]`，此时 `backdrop-filter: var(--lg-refract-url) blur(...) saturate(...)`。
 - Safari / Firefox 设置 `data-glass-engine="css"`，只用纯 CSS 模糊，不出现视觉错误。
 - 「磨砂」「实心」材质、长辈模式、`prefers-reduced-transparency` 这几种情况一律不启用折射。
-- 折射只用于少量视觉焦点玻璃（侧栏、悬浮底栏、Sheet 弹层、语音输入卡），普通卡片不启用，控制滤镜数量与 GPU 开销。
+- 折射只用于盖在滚动内容上的悬浮表面（悬浮底栏、Sheet 弹层）。那里背后有文字和图片可被弯折，效果明显。`GlassCard` 默认不折射；侧栏与语音输入卡在 v3.0.1 中去掉折射，因为它们背后只有光斑，弯折几乎不可见，却要各自生成滤镜。
 
 ### 2.5 弹簧动效令牌（`apps/web/src/styles/motion.css`）
 
@@ -346,7 +353,8 @@ node scripts/check-contrast.mjs
 
 | 核查项 | 动作 | 通过标准 |
 | :--- | :--- | :--- |
-| 液态玻璃可见性 | 默认设置下打开 `/create` | 背景光斑可见；卡片有模糊、镜面描边和底部焦散；Chromium 上卡片边缘可见折射弯曲 |
+| 液态玻璃可见性 | 默认设置下打开 `/create` | 背景光斑可见；卡片透出光斑颜色，有镜面描边和底部焦散；吸顶栏与底栏有背景模糊；Chromium 上底栏边缘可见折射弯曲 |
+| 玻璃性能 | 静止停留在 `/create`，再上下滚动 | 只有悬浮表面带模糊（`/create` 为 2 块）；光斑每 250ms 更新一次，滚动时暂停；无持续运行的 CSS 动画 |
 | 材质三档 | 在设置页切换「液态 / 磨砂 / 实心省电」 | `data-glass` 同步变化；选「实心省电」后所有 `.lg` 元素的 `backdrop-filter` 计算值为 `none` |
 | 长辈模式四项 | 开启长辈模式后刷新页面 | 正文 ≥ 18px，按钮 ≥ 56px；文案切换为大白话；语音卡置顶；海报页无比例切换；桌面端变为单列；刷新后保持 |
 | 文案完整性 | 运行 `pnpm -r typecheck` | `ELDER_COPY` 缺少任何 key 时编译失败 |
