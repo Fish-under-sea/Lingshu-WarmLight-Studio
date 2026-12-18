@@ -1,0 +1,52 @@
+/*
+ * 长辈模式覆写：视觉护栏。
+ * 字号放大、玻璃提升到高不透明度、按钮与热区加大、关闭背景漂移、折射与弹簧过冲。
+ * 文案切换、语音优先与简化界面由 React 侧根据 useAppearance().elderMode 处理。
+ */
+
+[data-elder="on"] {
+  --font-scale: 1.2;
+  --lh-reading: 1.7;
+  --tap-min: 48px;
+  --btn-h: 56px;
+  --btn-h-primary: 60px;
+  --radius-btn: 16px;
+  --nav-dock-h: 76px;
+
+  --glass-alpha-thin: 0.88;
+  --glass-alpha-regular: 0.9;
+  --glass-alpha-thick: 0.94;
+
+  /* 弹簧过冲关闭，交互瞬时完成 */
+  --dur-press: 0.01ms;
+  --dur-spring: 0.01ms;
+  --dur-sheet: 0.01ms;
+  --dur-fade: 0.01ms;
+}
+
+[data-elder="on"][data-elder-font="xl"] {
+  --font-scale: 1.35;
+}
+
+/* 磨砂档在长辈模式下同样不低于 0.88（覆盖 liquid-glass.css 中的磨砂值） */
+[data-elder="on"][data-glass="frost"] .lg-thin { --lg-alpha: 0.88; }
+[data-elder="on"][data-glass="frost"] .lg-regular { --lg-alpha: 0.9; }
+[data-elder="on"][data-glass="frost"] .lg-thick { --lg-alpha: 0.94; }
+
+[data-elder="on"] .ls-aurora > span {
+  animation: none;
+}
+
+/* 按压只给轻微反馈，不做回弹 */
+[data-elder="on"] .ls-press:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* 辅助类：仅在某一模式下显示 */
+[data-elder="on"] .ls-std-only {
+  display: none !important;
+}
+
+[data-elder="off"] .ls-elder-only {
+  display: none !important;
+}
