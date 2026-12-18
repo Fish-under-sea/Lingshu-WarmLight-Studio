@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          # v5 见到 packageManager 会自动启用 pnpm 缓存，但此时 pnpm 尚未经 corepack 启用
+          package-manager-cache: false
       - name: 启用 pnpm（版本由 packageManager 锁定）
         run: corepack enable
       - run: pnpm install --frozen-lockfile
@@ -56,6 +58,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          # v5 见到 packageManager 会自动启用 pnpm 缓存，但此时 pnpm 尚未经 corepack 启用
+          package-manager-cache: false
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
