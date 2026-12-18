@@ -17,6 +17,7 @@
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "gen:icons": "node scripts/gen-icons.mjs",
+    "android:apk": "pnpm --filter @lingshu/web android:apk",
     "verify:license": "node scripts/verify-zero-agpl.mjs",
     "verify:contrast": "node scripts/check-contrast.mjs",
     "verify:all": "pnpm verify:license && pnpm typecheck && pnpm build && pnpm verify:contrast"
