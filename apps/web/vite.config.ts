@@ -40,7 +40,9 @@ export default defineConfig(({ mode }) => {
           navigateFallbackDenylist: [/^\/api\//],
           cleanupOutdatedCaches: true
         },
-        devOptions: { enabled: false }
+        devOptions: { enabled: false },
+        // 安卓 App 由原生壳加载本地资源，不需要也不应注册 Service Worker（避免更新后命中旧缓存）
+        disable: mode === "native"
       })
     ],
     resolve: {

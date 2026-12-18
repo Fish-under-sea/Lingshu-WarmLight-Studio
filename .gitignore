@@ -9,3 +9,5 @@ coverage/
 .env
 .env.*
 !.env.example
+# 安卓构建模式只含调用方式开关，不含任何密钥
+!apps/web/.env.native
