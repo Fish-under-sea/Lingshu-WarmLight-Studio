@@ -238,3 +238,120 @@ node scripts/check-contrast.mjs
 | 复制 | `复制` | `复制全文去发抖音/微信` |
 | 朗读 | `朗读` | `大声读给我听` |
 | 店铺记忆（已填） | `已关联：{店名}` | `已带上【{店名}】招牌信息（点此修改）` |
+
+## 4. 信息架构与布局
+
+### 4.1 路由
+
+路由沿用 v2 的 8 个页面：
+
+- `/create`：创作工作台
+- `/create/copywriting`：口播文案
+- `/create/slides`：竖屏海报
+- `/create/songwriting`：顺口溜配乐
+- `/create/douyin-sop`：15 秒拍摄脚本
+- `/store`：店铺资料
+- `/works`：作品库
+- `/settings`：设置
+
+### 4.2 响应式外壳
+
+| 视口宽度 | 导航 | 主区 |
+| :--- | :--- | :--- |
+| `< 1024px` | 底部悬浮胶囊 `BottomDock`：4 个 Tab，thin 材质，选中项的指示器以弹簧滑动；距底部为 `12px + safe-area` | 单列，左右边距 `16px` |
+| `≥ 1024px` | 左侧悬浮玻璃侧栏 `SideRail`：宽 `232px`，距边缘 `16px`，品牌区在顶部，4 个入口竖排，指示器以弹簧纵向滑动 | 仪表盘卡片网格：创作页 3 列，其余页 2 列，最大宽度 `1200px` |
+
+- 两种宽度下的顶栏都使用 thin 材质，左侧放品牌，右侧放 `RuntimeModeBadge`。
+- 长辈模式下，桌面端主区改为单列居中（最大宽度 `720px`）。
+
+### 4.3 设置页结构
+
+1. **外观**
+   - 主题三态分段控件：`跟随系统`（默认） / `浅色` / `深色`。
+   - 玻璃材质三态：`液态` / `磨砂` / `实心省电`。
+2. **长辈模式**
+   - 总开关，附一句说明。
+   - 开启后显示字号二选一：`大字` / `特大字`。
+3. **AI 服务（BYOK）**
+   - `#preset=<base64url>` 导入后，立即用 `history.replaceState` 清掉地址栏里的这段内容。
+   - 支持粘贴配置口令。
+   - 文本、生图、音乐三类服务分别选择预设并填写 Key，Key 只以掩码形式回显。
+   - 每类服务都有「测试连接」探针。
+   - 提供显式的「离线演示模式」开关。
+4. **关于与合规**：以弹窗展示 `THIRD_PARTY_NOTICES.md` 全文。
+
+## 5. 单一事实来源文件树（v3）
+
+在 v2 第 1.4 节的基础上做如下调整。**不得另建同义目录。**
+
+| 路径 | 职责 / 必须导出 |
+| :--- | :--- |
+| `package.json` / `pnpm-workspace.yaml` / `tsconfig.base.json` / `.gitignore` / `.editorconfig` / `.npmrc` | 根工程 |
+| `THIRD_PARTY_NOTICES.md` / `README.md` | 合规声明 / 运行与演示手册 |
+| `scripts/verify-zero-agpl.mjs` | 违禁包、违禁词、硬编码密钥、空 catch、依赖许可证白名单扫描 |
+| `scripts/check-contrast.mjs` | 读取 `tokens.css`，按玻璃 alpha 在最坏合成背景上计算 WCAG 对比度 |
+| `scripts/gen-icons.mjs` | 用 Node 自带的 zlib 编码 PNG，程序化绘制原创灯笼图标 |
+| `packages/shared/src/brand.ts` | `BrandConfig`, `APP_BRAND_CONFIG` |
+| `packages/shared/src/schema/index.ts` | 沿用 v2 的全部接口 + Zod 校验器：`StoreProfileSchema`, `SlideDeckPayloadSchema`, `DouyinStoryboardSchema` |
+| `packages/shared/src/gateway/errors.ts` | `GatewayErrorCode`, `GatewayErrorPayload`, `GATEWAY_ERROR_MAP`（每项含 `standard` 与 `elder` 两套文案）, `toPlainGatewayError` |
+| `packages/shared/src/gateway/presets.ts` | `ByokProviderPreset`, `BYOK_PROVIDER_PRESETS` |
+| `packages/shared/src/gateway/index.ts` | v2 中的全部网关契约 |
+| `packages/shared/src/templates/{provenance,starter-seeds}.ts` | 同 v2 |
+| `apps/proxy/src/middleware/redactLogger.ts` | `redactMiddleware`, `extractByokHeaders` |
+| `apps/proxy/src/jobs/jobStore.ts` | `createJobStore`（内存任务表，TTL 30 分钟，只存不含密钥的状态） |
+| `apps/proxy/src/routes/{health,chat,image,music,video}.ts` | 同 v2 |
+| `apps/proxy/src/index.ts` | `app`，绑定 `0.0.0.0:8787` |
+| `apps/web/index.html` | 首帧同步写入 `data-theme` / `data-glass` / `data-glass-engine` / `data-elder` / `data-elder-font` |
+| `apps/web/src/styles/tokens.css` | 颜色、排版、尺寸令牌（浅色、深色、长辈模式） |
+| `apps/web/src/styles/liquid-glass.css` | `.lg` 系列材质、背景光斑、三重实心退路 |
+| `apps/web/src/styles/motion.css` | 弹簧令牌与按压反馈 |
+| `apps/web/src/styles/elder.css` | 长辈模式的覆写 |
+| `apps/web/src/styles/index.css` | Tailwind 入口，聚合上面 4 个样式文件 |
+| `apps/web/src/theme/AppearanceContext.tsx` | `AppearanceProvider`, `useAppearance` |
+| `apps/web/src/copy/{types,standard,elder,useCopy}.ts` | `CopyDict`, `STANDARD_COPY`, `ELDER_COPY`, `useCopy` |
+| `apps/web/src/components/glass/{LiquidGlassFilters,Glass,GlassCard,GlassButton}.tsx` | 玻璃原语 |
+| `apps/web/src/components/ui/{Segmented,Switch,Chip,Sheet,Toast}.tsx` | 交互控件 |
+| `apps/web/src/components/shell/{AppShell,RuntimeModeBadge,BottomDock,SideRail,navItems}.tsx` | 应用外壳 |
+| `apps/web/src/components/assist/{VoiceInputCard,UndoRollbackBar,PlainErrorCard,TeleprompterModal}.tsx` | 辅助组件 |
+| `apps/web/src/db/{dexie,seed,useDraftRollback}.ts` | `LingshuDatabase`, `db`, `scopedQuery`, `ensureSeedTemplatesLoaded`, `useDraftRollback` |
+| `apps/web/src/gateway/{credentials,client,demoAdapter}.ts` | BYOK 本地凭据与掩码、`createBrowserGateway`、`useGatewayContext`、离线演示适配器 |
+| `apps/web/src/prompts/{cleanRoomPrompts,parseJson}.ts` | 4 个 Prompt 构造函数 + 去除代码围栏的 Zod 容错解析 |
+| `apps/web/src/pages/*.tsx` | 8 个页面，文件名同 v2 |
+| `apps/web/src/App.tsx` / `main.tsx` | 路由与 Provider 装配 |
+| `apps/web/public/{manifest.json,icons/*.png}` / `apps/web/vite.config.ts` | PWA 与开发代理 |
+
+## 6. 原子任务与提交约定
+
+- 每个任务拆成一个或多个**原子提交**，格式为 `type(scope): 中文描述`。每个提交只做一件事。
+- 提交前对受影响的包执行 `typecheck`。
+- 任务依赖顺序沿用 v2 第 5 章的 T00–T29，按以下映射调整：
+
+| v2 任务 | v3 调整 |
+| :--- | :--- |
+| T04–T08（适老化毛玻璃 UI） | 拆分为：令牌 → 液态玻璃材质 → SVG 折射 → 弹簧动效 → 长辈覆写 → 外观上下文 → 文案字典 → 玻璃原语 → 控件 → 外壳（底栏 / 侧栏） → 辅助组件 |
+| T05（三态主题 + 特大字 + 省电） | 改为 `AppearanceContext`：主题三态 + 玻璃材质三态 + 长辈模式 + 长辈字号 |
+| T16（音乐 / 视频代理） | 内存任务表单独拆出 `jobs/jobStore.ts` |
+| T17（前端网关） | 拆分为：凭据存储 → BYOK 网关 → 离线演示适配器 |
+| T22（海报页） | 拆分为：渲染与编辑 → PNG / ZIP 导出 |
+| T26（设置页） | 拆分为：外观与长辈模式 → BYOK → 合规弹窗 |
+| T28（终验） | 新增 `check-contrast.mjs` |
+
+## 7. 验收清单（v3 增量，v2 第 7.2 节的反幻觉核查全部保留）
+
+| 核查项 | 动作 | 通过标准 |
+| :--- | :--- | :--- |
+| 液态玻璃可见性 | 默认设置下打开 `/create` | 背景光斑可见；卡片有模糊、镜面描边和底部焦散；Chromium 上卡片边缘可见折射弯曲 |
+| 材质三档 | 在设置页切换「液态 / 磨砂 / 实心省电」 | `data-glass` 同步变化；选「实心省电」后所有 `.lg` 元素的 `backdrop-filter` 计算值为 `none` |
+| 长辈模式四项 | 开启长辈模式后刷新页面 | 正文 ≥ 18px，按钮 ≥ 56px；文案切换为大白话；语音卡置顶；海报页无比例切换；桌面端变为单列；刷新后保持 |
+| 文案完整性 | 运行 `pnpm -r typecheck` | `ELDER_COPY` 缺少任何 key 时编译失败 |
+| 响应式 | 在 375 / 390 / 1280px 下检查 | 无横向滚动；`<1024px` 显示底栏，`≥1024px` 显示侧栏 |
+| 首帧无闪烁 | 系统深色 + 硬刷新 | 首帧背景即为 `#07080D` |
+| 对比度 | 运行 `node scripts/check-contrast.mjs` | 正文在所有档位与主题下 ≥ 4.5:1，退出码为 0 |
+
+## 8. 12·25 演示剧本（v3）
+
+1. `0:00–0:30`：在桌面浏览器打开，展示侧栏与仪表盘网格的液态玻璃质感；切到手机宽度，展示底部胶囊导航的弹簧动效；切换深色模式。
+2. `0:30–1:10`：在创作页输入一句话，点「生成全套素材」，并行产出文案、海报、分镜；在口播文案页「改得更热闹」后撤销回上一版。
+3. `1:10–1:50`：在海报页滑动预览、点字修改，导出 PNG / ZIP。
+4. `1:50–2:20`：在顺口溜配乐页生成顺口溜；演示无音乐 Key 时零报错降级为朗读。
+5. `2:20–3:00`：在设置页**打开长辈模式**，现场展示字号放大、卡片变实、文案变口语、语音按钮置顶；进入 15 秒拍摄脚本页，打开黑底黄字提词器（46px）收尾。
