@@ -1,0 +1,16 @@
+/* 样式聚合入口：设计令牌 → 液态玻璃 → 动效 → 长辈模式覆写，最后接入 Tailwind。 */
+@import "./tokens.css";
+@import "./liquid-glass.css";
+@import "./motion.css";
+@import "./elder.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  h1, h2, h3, h4, p { margin: 0; }
+  button { font: inherit; color: inherit; }
+  input, textarea, select { font: inherit; color: inherit; }
+  ::selection { background: var(--accent-soft); }
+}
