@@ -14,3 +14,41 @@
   input, textarea, select { font: inherit; color: inherit; }
   ::selection { background: var(--accent-soft); }
 }
+
+@layer components {
+  /* 主按钮：彩色液态玻璃胶囊（暖橙 → 霞粉渐变 + 顶部高光 + 彩色投影） */
+  .ls-btn-primary {
+    color: var(--on-accent);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 52%),
+      linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+      0 10px 24px -8px var(--accent-glow),
+      0 2px 6px -2px var(--accent-glow);
+  }
+
+  .ls-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.05) saturate(1.05);
+  }
+
+  .ls-btn-danger {
+    color: var(--status-danger);
+    background: var(--status-danger-soft);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--status-danger) 30%, transparent);
+  }
+
+  .ls-spinner {
+    width: 1em;
+    height: 1em;
+    border-radius: 9999px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    animation: ls-spin 0.8s linear infinite;
+  }
+
+  @keyframes ls-spin {
+    to { transform: rotate(360deg); }
+  }
+}
