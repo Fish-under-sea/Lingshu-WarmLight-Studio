@@ -4,15 +4,19 @@
  * 几何与 apps/web/src/components/shell/BrandMark.tsx 一致（48 单位坐标系），
  * 用有向距离场 + 4×4 超采样抗锯齿逐像素栅格化，再用 Node 自带 zlib 手写 PNG 编码。
  *
- * 用法：node scripts/gen-icons.mjs  → 输出到 apps/web/public/icons/
+ * 用法：node scripts/gen-icons.mjs
+ *   → PWA 图标输出到 apps/web/public/icons/
+ *   → 若存在安卓工程，同时输出 mipmap 各密度的启动图标、自适应图标前景/背景/单色层
+ *     以及启动页图标到 apps/web/android/app/src/main/res/
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_DIR = join(ROOT, "apps/web/public/icons");
+const ANDROID_RES = join(ROOT, "apps/web/android/app/src/main/res");
 
 /* ---------------- 颜色工具 ---------------- */
 
@@ -109,8 +113,11 @@ function paintBackground(u, v) {
  * @param size 输出边长（像素）
  * @param options.lanternScale 灯笼高度占画布比例
  * @param options.cornerRadius 背景圆角（占边长比例，0 = 满版方形）
+ * @param options.shape "rounded"（默认，按 cornerRadius）| "circle"
+ * @param options.layer "full"（默认）| "foreground"（仅灯笼，透明底）| "background"（仅背景）
+ *                      | "mono"（灯笼剪影，白色 + alpha，供安卓 13 主题图标）
  */
-function renderIcon(size, { lanternScale, cornerRadius }) {
+function renderIcon(size, { lanternScale = 0.72, cornerRadius = 0, shape = "rounded", layer = "full" }) {
   const pixels = new Uint8Array(size * size * 4);
   const SS = 4;
   const lanternPx = size * lanternScale;
@@ -127,10 +134,16 @@ function renderIcon(size, { lanternScale, cornerRadius }) {
           const x = px + (sx + 0.5) / SS;
           const y = py + (sy + 0.5) / SS;
           let sample = [0, 0, 0, 0];
-          const inside = radius > 0 ? sdRoundRect(x, y, 0, 0, size, size, radius) <= 0 : true;
+          const inside =
+            shape === "circle"
+              ? Math.hypot(x - size / 2, y - size / 2) <= size / 2
+              : radius > 0
+                ? sdRoundRect(x, y, 0, 0, size, size, radius) <= 0
+                : true;
           if (inside) {
-            sample = paintBackground(x / size, y / size);
-            sample = paintLantern(sample, (x - offsetX) / unit, (y - offsetY) / unit);
+            if (layer !== "foreground" && layer !== "mono") sample = paintBackground(x / size, y / size);
+            if (layer !== "background") sample = paintLantern(sample, (x - offsetX) / unit, (y - offsetY) / unit);
+            if (layer === "mono") sample = [255, 255, 255, sample[3]];
           }
           // 预乘累加，最后再还原
           acc = [acc[0] + sample[0] * sample[3], acc[1] + sample[1] * sample[3], acc[2] + sample[2] * sample[3], acc[3] + sample[3]];
@@ -211,9 +224,34 @@ const TARGETS = [
   { file: "favicon-32.png", size: 32, lanternScale: 0.84, cornerRadius: 0.2 }
 ];
 
-mkdirSync(OUT_DIR, { recursive: true });
-for (const target of TARGETS) {
-  const png = encodePng(target.size, renderIcon(target.size, target));
-  writeFileSync(join(OUT_DIR, target.file), png);
-  console.log(`[gen-icons] ${target.file} ${target.size}×${target.size} ${(png.length / 1024).toFixed(1)} KB`);
+/** 安卓密度倍率：mdpi = 1×。 */
+const DENSITIES = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
+
+const ANDROID_TARGETS = Object.entries(DENSITIES).flatMap(([density, scale]) => {
+  const mipmap = `mipmap-${density}`;
+  const legacy = Math.round(48 * scale); // 旧版启动图标 48dp
+  const adaptive = Math.round(108 * scale); // 自适应图标画布 108dp，安全区为中心 66dp 圆
+  const splash = Math.round(96 * scale); // 安卓 11 及以下启动页居中图标 96dp
+  return [
+    { file: `${mipmap}/ic_launcher.png`, size: legacy, lanternScale: 0.72, cornerRadius: 0.225 },
+    { file: `${mipmap}/ic_launcher_round.png`, size: legacy, lanternScale: 0.66, shape: "circle" },
+    { file: `${mipmap}/ic_launcher_foreground.png`, size: adaptive, lanternScale: 0.5, layer: "foreground" },
+    { file: `${mipmap}/ic_launcher_background.png`, size: adaptive, layer: "background" },
+    { file: `${mipmap}/ic_launcher_monochrome.png`, size: adaptive, lanternScale: 0.5, layer: "mono" },
+    { file: `drawable-${density}/splash_icon.png`, size: splash, lanternScale: 0.72, cornerRadius: 0.225 }
+  ];
+});
+
+function emit(dir, targets) {
+  for (const target of targets) {
+    const png = encodePng(target.size, renderIcon(target.size, target));
+    const file = join(dir, target.file);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, png);
+    console.log(`[gen-icons] ${target.file} ${target.size}×${target.size} ${(png.length / 1024).toFixed(1)} KB`);
+  }
 }
+
+emit(OUT_DIR, TARGETS);
+if (existsSync(ANDROID_RES)) emit(ANDROID_RES, ANDROID_TARGETS);
+else console.log("[gen-icons] 未找到安卓工程，跳过安卓图标（先执行 npx cap add android）");
