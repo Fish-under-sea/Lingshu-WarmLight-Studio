@@ -143,6 +143,11 @@ export interface ProbeResponse {
   providerId: string;
   model: string;
   latencyMs: number;
+  /**
+   * live_request：真实向服务商发起了极小请求并成功；
+   * credentials_format：该服务商没有可免费调用的探测接口，只校验了 Key 与地址格式（界面必须如实提示）。
+   */
+  checkLevel: "live_request" | "credentials_format";
 }
 
 export interface ChatMessage {
