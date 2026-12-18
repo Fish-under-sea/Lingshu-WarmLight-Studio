@@ -5,6 +5,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const ROOT = process.cwd();
 
@@ -96,6 +97,61 @@ for (const file of walk(ROOT)) {
     }
   }
 }
+
+/**
+ * 依赖许可证白名单扫描：解析 `pnpm licenses list --json` 的结果，
+ * 支持 SPDX 的 OR / AND 表达式（OR 只要有一个选项在白名单内即可，AND 要求全部在白名单内）。
+ */
+const ALLOWED_LICENSES = new Set([
+  "MIT", "MIT-0", "Apache-2.0", "ISC", "BSD-2-Clause", "BSD-3-Clause", "0BSD",
+  "CC0-1.0", "CC-BY-4.0", "Zlib", "BlueOak-1.0.0", "Unlicense", "Python-2.0"
+]);
+
+function isLicenseAllowed(expression) {
+  const expr = String(expression).trim().replace(/^\((.*)\)$/, "$1");
+  if (/\sOR\s/i.test(expr)) return expr.split(/\s+OR\s+/i).some(isLicenseAllowed);
+  if (/\sAND\s/i.test(expr)) return expr.split(/\s+AND\s+/i).every(isLicenseAllowed);
+  return ALLOWED_LICENSES.has(expr);
+}
+
+function scanDependencyLicenses() {
+  if (!fs.existsSync(path.join(ROOT, "node_modules"))) {
+    console.warn("[WARN] 未找到 node_modules，跳过依赖许可证扫描（请先执行 pnpm install）");
+    return;
+  }
+  let report;
+  try {
+    // 经由 `pnpm verify:license` 运行时复用当前 pnpm，避免 PATH 中混入其他版本的 pnpm。
+    const execPath = process.env.npm_execpath;
+    const usesCurrentPnpm = Boolean(execPath && /pnpm/i.test(execPath) && /\.c?js$/.test(execPath));
+    const command = usesCurrentPnpm ? process.execPath : "pnpm";
+    const args = usesCurrentPnpm ? [execPath, "licenses", "list", "--json"] : ["licenses", "list", "--json"];
+    const raw = execFileSync(command, args, {
+      cwd: ROOT,
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+      stdio: ["ignore", "pipe", "pipe"]
+    });
+    report = JSON.parse(raw);
+  } catch (error) {
+    fail(`无法执行 pnpm licenses list：${error instanceof Error ? error.message : String(error)}`);
+    return;
+  }
+  let count = 0;
+  for (const [license, packages] of Object.entries(report)) {
+    for (const pkg of packages) {
+      if (String(pkg.name).startsWith("@lingshu/")) continue;
+      count += 1;
+      const declared = pkg.license ?? license;
+      if (!isLicenseAllowed(declared)) {
+        fail(`依赖 ${pkg.name}@${(pkg.versions ?? []).join(",")} 的许可证 "${declared}" 不在商用白名单内`);
+      }
+    }
+  }
+  console.log(`[INFO] 已校验 ${count} 个第三方依赖的许可证`);
+}
+
+scanDependencyLicenses();
 
 if (hasError) process.exit(1);
 console.log(`[PASS] Zero-AGPL & Anti-Hallucination Audit Passed（扫描 ${scanned} 个文本文件）`);
