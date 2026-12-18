@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 安卓 11 及以下的启动页：纯色底 + 居中灯笼图标（安卓 12+ 走系统 SplashScreen，见 styles.xml） -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/lingshu_splash_background"/>
+    <item>
+        <bitmap android:gravity="center" android:src="@drawable/splash_icon"/>
+    </item>
+</layer-list>
