@@ -82,6 +82,12 @@
 .ls-anim-fade { animation: ls-fade-in var(--dur-fade) var(--ease-out-soft) both; }
 .ls-anim-rise { animation: ls-rise-in var(--dur-spring) var(--ease-spring-snappy) both; }
 
+/* 弹层：手机上从底部滑入，桌面端居中弹出 */
+.ls-anim-sheet-adaptive { animation: ls-sheet-in var(--dur-sheet) var(--ease-spring-bouncy) both; }
+@media (min-width: 1024px) {
+  .ls-anim-sheet-adaptive { animation: ls-pop-in var(--dur-spring) var(--ease-spring-bouncy) both; }
+}
+
 /* 减少动态效果：所有弹簧时长降为近似瞬时 */
 @media (prefers-reduced-motion: reduce) {
   :root {
