@@ -4,6 +4,7 @@ import { PresetHashImporter } from "./components/settings/PresetHashImporter";
 import { AppShell } from "./components/shell/AppShell";
 import { ensureSeedTemplatesLoaded } from "./db/seed";
 import { useGatewayContext } from "./gateway/client";
+import { useAndroidBackButton } from "./native/useAndroidBackButton";
 import { CreateWorkbenchPage } from "./pages/CreateWorkbenchPage";
 
 // 首页（创作工作台）随主包加载，其余页面按路由拆分，减小首屏体积
@@ -26,6 +27,7 @@ function RouteFallback() {
 /** 路由表：页面在各自实现时注册到这里。 */
 export function App() {
   const { runtimeMode } = useGatewayContext();
+  useAndroidBackButton();
 
   useEffect(() => {
     ensureSeedTemplatesLoaded().catch((error: unknown) => {
