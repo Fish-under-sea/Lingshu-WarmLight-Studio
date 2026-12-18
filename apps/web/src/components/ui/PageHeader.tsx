@@ -16,7 +16,7 @@ export function PageHeader({ title, subtitle, backTo, actions }: PageHeaderProps
   const copy = useCopy();
   return (
     <div className="ls-anim-rise mb-4 flex flex-wrap items-end gap-3 pt-1">
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 basis-full sm:basis-0 sm:flex-1">
         {backTo ? (
           <Link
             to={backTo}
