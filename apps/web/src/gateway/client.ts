@@ -1,19 +1,26 @@
+import { createContext, createElement, useContext, useMemo, type ReactNode } from "react";
 import {
   BYOK_HEADERS,
+  DEFAULT_TENANT_SCOPE,
   GatewayError,
   buildGatewayError,
   isGatewayErrorPayload,
   type AsyncJobProxyResponse,
   type AsyncMediaJobResult,
   type ChatProxyResponse,
+  type GatewayAuthMode,
   type GatewayErrorCode,
   type ImageGenerateResult,
   type ImageProxyResponse,
   type ProbeResponse,
   type ProviderCallContext,
+  type ProviderCapability,
   type TextGenerateResult,
   type UnifiedProviderGateway
 } from "@lingshu/shared";
+import type { RuntimeMode } from "../components/shell/RuntimeModeBadge";
+import { resolveAuthMode, toCredentials, useByokSettings, type ByokSettings } from "./credentials";
+import { createDemoGateway } from "./demoAdapter";
 
 /** 代理地址：开发期经 Vite 转发到 http://localhost:8787，部署时可用 VITE_LINGSHU_PROXY_BASE 覆盖。 */
 export const PROXY_BASE: string = (import.meta.env.VITE_LINGSHU_PROXY_BASE as string | undefined) ?? "/api/v1";
@@ -150,4 +157,52 @@ export function toGatewayError(error: unknown): GatewayError {
   if (error instanceof GatewayError) return error;
   console.error("[lingshu] 未预期的异常：", error);
   return new GatewayError(buildGatewayError("UPSTREAM_ERROR"));
+}
+
+/* ---------------- React 上下文 ---------------- */
+
+export interface GatewayContextValue {
+  gateway: UnifiedProviderGateway;
+  settings: ByokSettings;
+  authMode: GatewayAuthMode;
+  runtimeMode: RuntimeMode;
+  /** 为某类能力构造调用上下文（自动带上该能力的凭据） */
+  contextFor: (capability: ProviderCapability, signal?: AbortSignal) => ProviderCallContext;
+  hasCapability: (capability: ProviderCapability) => boolean;
+}
+
+const GatewayContext = createContext<GatewayContextValue | null>(null);
+
+export function GatewayProvider({ children }: { children: ReactNode }) {
+  const settings = useByokSettings();
+  const gateway = useMemo(() => createBrowserGateway(createDemoGateway()), []);
+  const authMode = resolveAuthMode(settings);
+
+  const value = useMemo<GatewayContextValue>(() => {
+    const contextFor = (capability: ProviderCapability, signal?: AbortSignal): ProviderCallContext => {
+      const credentials = toCredentials(capability, settings);
+      return {
+        authMode,
+        tenant: DEFAULT_TENANT_SCOPE,
+        ...(credentials ? { credentials } : {}),
+        ...(signal ? { signal } : {})
+      };
+    };
+    return {
+      gateway,
+      settings,
+      authMode,
+      runtimeMode: authMode === "byok_local" ? "live" : "demo",
+      contextFor,
+      hasCapability: (capability) => authMode === "byok_local" && Boolean(toCredentials(capability, settings))
+    };
+  }, [gateway, settings, authMode]);
+
+  return createElement(GatewayContext.Provider, { value }, children);
+}
+
+export function useGatewayContext(): GatewayContextValue {
+  const value = useContext(GatewayContext);
+  if (!value) throw new Error("useGatewayContext 必须在 GatewayProvider 内使用");
+  return value;
 }
