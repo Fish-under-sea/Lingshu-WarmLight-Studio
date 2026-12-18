@@ -147,6 +147,7 @@ export interface WorkbenchBundlePayload {
   copy?: CopywritingPayload;
   deck?: SlideDeckPayload;
   sop?: DouyinSopPayload;
+  jingle?: JinglePayload;
   coverImageAssetId?: string;
   sceneImageAssetId?: string;
 }
