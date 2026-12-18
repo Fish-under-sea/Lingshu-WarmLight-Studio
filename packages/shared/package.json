@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "灵枢-暖光工坊共享契约：品牌、多租户 Schema、统一网关与净室种子模板",
+  "license": "MIT",
   "exports": {
     ".": {
       "types": "./src/index.ts",

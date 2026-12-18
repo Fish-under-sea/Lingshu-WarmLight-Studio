@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "灵枢-暖光工坊无状态 BYOK CORS 代理（Hono）",
+  "license": "MIT",
   "scripts": {
     "dev": "tsx watch --conditions=lingshu-source src/index.ts",
     "start": "node dist/index.js",

@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "description": "灵枢-暖光工坊（Lingshu WarmLight Studio）—— 一句话生成整套宣传素材的 AI 工作台",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=20",
