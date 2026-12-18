@@ -208,5 +208,31 @@ export const ELDER_COPY: CopyDict = {
     fallbackTitle: "还没开通配音乐",
     fallbackBody: "现在可以先让手机念给你听，或者把顺口溜复制下来，发给孩子帮忙配音乐。想自己配的话，到「设置」里开通。",
     fallbackSettings: "去设置看看"
+  },
+  sop: {
+    title: "教我拍 15 秒视频",
+    subtitle: "一步一步告诉你拍什么、说什么，照着念就行",
+    ideaLabel: "想拍点什么？",
+    ideaPlaceholder: "比如：现切的土猪肉，又新鲜又便宜",
+    framesLabel: "分几步拍",
+    frames3: "三步拍完",
+    frames6: "细分六步",
+    generate: "教我怎么拍",
+    regenerate: "换个拍法",
+    needIdea: "先说说想拍点什么",
+    resultTitle: "照着这样拍",
+    emptyHint: "说说想拍什么，点下面的大按钮，就会一步一步教你。",
+    stepLabel: (index) => `第 ${index} 步`,
+    shootLabel: "镜头对着",
+    sayLabel: "嘴里说",
+    editSay: "改改这句话",
+    editSayTitle: "改成你习惯的说法",
+    saveEdit: "就这么说",
+    openTeleprompter: "打开大字提词板",
+    copyScript: "复制下来",
+    reasonGenerated: "教了一种拍法",
+    reasonEdited: "改了台词",
+    tipsTitle: "拍之前看一眼",
+    tips: ["手机竖着拿，先把镜头擦干净", "站到亮堂的地方，脸要照亮", "两只胳膊夹紧，手就不抖了", "一开头就拍最好看的东西"]
   }
 };

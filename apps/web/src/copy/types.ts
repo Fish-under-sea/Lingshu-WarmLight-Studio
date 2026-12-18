@@ -199,4 +199,30 @@ export interface CopyDict {
     fallbackBody: string;
     fallbackSettings: string;
   };
+  sop: {
+    title: string;
+    subtitle: string;
+    ideaLabel: string;
+    ideaPlaceholder: string;
+    framesLabel: string;
+    frames3: string;
+    frames6: string;
+    generate: string;
+    regenerate: string;
+    needIdea: string;
+    resultTitle: string;
+    emptyHint: string;
+    stepLabel: (index: number) => string;
+    shootLabel: string;
+    sayLabel: string;
+    editSay: string;
+    editSayTitle: string;
+    saveEdit: string;
+    openTeleprompter: string;
+    copyScript: string;
+    reasonGenerated: string;
+    reasonEdited: string;
+    tipsTitle: string;
+    tips: string[];
+  };
 }

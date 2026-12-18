@@ -208,5 +208,31 @@ export const STANDARD_COPY: CopyDict = {
     fallbackTitle: "未配置音乐服务",
     fallbackBody: "当前可以朗读试听歌词，或复制歌词到剪映等工具中搭配音乐。在设置中添加音乐服务后即可一键生成配乐。",
     fallbackSettings: "前往设置"
+  },
+  sop: {
+    title: "15 秒拍摄脚本",
+    subtitle: "分段告诉你拍什么、说什么，配合提词器一次拍好",
+    ideaLabel: "视频主题",
+    ideaPlaceholder: "例如：现切土猪肉，展示新鲜和优惠",
+    framesLabel: "脚本结构",
+    frames3: "三段式",
+    frames6: "六格分镜",
+    generate: "生成拍摄脚本",
+    regenerate: "重新生成",
+    needIdea: "请先填写视频主题",
+    resultTitle: "拍摄脚本",
+    emptyHint: "填写主题后生成，每一段会写清镜头和台词。",
+    stepLabel: (index) => `第 ${index} 段`,
+    shootLabel: "拍什么",
+    sayLabel: "说什么",
+    editSay: "改台词",
+    editSayTitle: "修改台词",
+    saveEdit: "保存",
+    openTeleprompter: "打开提词器",
+    copyScript: "复制脚本",
+    reasonGenerated: "生成脚本",
+    reasonEdited: "修改台词",
+    tipsTitle: "拍摄小贴士",
+    tips: ["手机竖着拍，镜头擦干净", "靠窗或开灯，脸和商品要亮", "手肘贴身体，镜头更稳", "开头 3 秒就亮出最吸引人的画面"]
   }
 };
