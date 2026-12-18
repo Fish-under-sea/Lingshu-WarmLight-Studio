@@ -1,0 +1,23 @@
+{
+  "name": "@lingshu/proxy",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "灵枢-暖光工坊无状态 BYOK CORS 代理（Hono）",
+  "scripts": {
+    "dev": "tsx watch --conditions=lingshu-source src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "@lingshu/shared": "workspace:*",
+    "hono": "^4.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
