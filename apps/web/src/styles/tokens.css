@@ -41,13 +41,15 @@
   /* 品牌与语义色 */
   --accent: #c2410c;
   --accent-2: #be185d;
+  /* 强调色用作文字时的加深版本（按钮等填充仍用 --accent） */
+  --accent-ink: #9a3412;
   --accent-soft: rgba(234, 88, 12, 0.12);
   --on-accent: #ffffff;
   --accent-glow: rgba(234, 88, 12, 0.38);
 
-  --status-success: #15803d;
+  --status-success: #166534;
   --status-success-soft: rgba(22, 163, 74, 0.14);
-  --status-warning: #b45309;
+  --status-warning: #92400e;
   --status-warning-soft: rgba(245, 158, 11, 0.18);
   --status-danger: #b91c1c;
   --status-danger-soft: rgba(220, 38, 38, 0.12);
@@ -104,17 +106,18 @@
 
   --text-primary: #f5f6fa;
   --text-secondary: #d3d7e2;
-  --text-muted: #a6aec0;
+  --text-muted: #b9c0cf;
 
   --accent: #fb923c;
   --accent-2: #f472b6;
+  --accent-ink: #fdba74;
   --accent-soft: rgba(251, 146, 60, 0.16);
   --on-accent: #14151b;
   --accent-glow: rgba(251, 146, 60, 0.32);
 
-  --status-success: #4ade80;
+  --status-success: #86efac;
   --status-success-soft: rgba(74, 222, 128, 0.14);
-  --status-warning: #fbbf24;
+  --status-warning: #fcd34d;
   --status-warning-soft: rgba(251, 191, 36, 0.16);
   --status-danger: #f87171;
   --status-danger-soft: rgba(248, 113, 113, 0.14);

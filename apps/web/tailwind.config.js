@@ -20,6 +20,14 @@ export default {
         warn: "var(--status-warning)",
         danger: "var(--status-danger)"
       },
+      // 文字用的强调色单独加深 / 提亮，保证在最坏光斑背景下也 ≥ 4.5:1（见 scripts/check-contrast.mjs）
+      textColor: {
+        accent: {
+          DEFAULT: "var(--accent-ink)",
+          2: "var(--accent-2)",
+          on: "var(--on-accent)"
+        }
+      },
       fontFamily: {
         sans: "var(--font-sans)"
       },
