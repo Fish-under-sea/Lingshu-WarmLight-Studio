@@ -141,3 +141,7 @@ pnpm gen:icons         # 重新生成原创灯笼图标（PWA 图标 + 安卓启
 - 全部视觉、组件、文案与图标均为净室自研；不包含任何 AGPL / GPL 源码。
 - 依赖许可证白名单与第三方声明见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)，应用内「设置 → 隐私与开源合规」可直接查看。
 - 规格文档见 [docs/specs/v3-Lingshu-WarmLight-Studio-Spec.md](./docs/specs/v3-Lingshu-WarmLight-Studio-Spec.md)。
+
+## 许可证
+
+本项目以 [MIT License](./LICENSE) 开源。第三方依赖各自的许可证见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
