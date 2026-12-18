@@ -118,7 +118,7 @@ export interface UnifiedProviderGateway {
 /* ---------------- 代理 REST 契约 ---------------- */
 
 export const PROXY_SERVICE_NAME = "lingshu-proxy";
-export const PROXY_VERSION = "3.0.0";
+export const PROXY_VERSION = "3.0.1";
 export const PROXY_DEFAULT_PORT = 8787;
 export const UPSTREAM_TIMEOUT_MS = 45_000;
 

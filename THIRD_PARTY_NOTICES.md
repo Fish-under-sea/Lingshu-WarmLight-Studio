@@ -1,7 +1,7 @@
 # Third-Party Open Source Notices & Commercial Compliance Attestation
 
 **Product**: 灵枢-暖光工坊 (Lingshu WarmLight Studio / `lingshu` — Mobile-First & Desktop-Adaptive AI Promo Content Workbench)
-**Version**: v3.0.0
+**Version**: v3.0.1
 **Last Audit Date**: 2026-12-17
 
 ## 1. Zero-AGPL & Zero-GPL Code Commercialization Attestation

@@ -1,6 +1,6 @@
 {
   "name": "@lingshu/shared",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "type": "module",
   "description": "灵枢-暖光工坊共享契约：品牌、多租户 Schema、统一网关与净室种子模板",

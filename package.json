@@ -1,6 +1,6 @@
 {
   "name": "@lingshu/root",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "description": "灵枢-暖光工坊（Lingshu WarmLight Studio）—— 一句话生成整套宣传素材的 AI 工作台",
   "license": "MIT",

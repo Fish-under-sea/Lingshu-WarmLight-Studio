@@ -1,6 +1,6 @@
 {
   "name": "@lingshu/web",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "type": "module",
   "description": "灵枢-暖光工坊前端：移动优先、桌面自适应的液态玻璃 PWA",

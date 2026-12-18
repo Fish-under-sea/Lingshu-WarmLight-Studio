@@ -1,6 +1,6 @@
 {
   "name": "@lingshu/proxy",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "type": "module",
   "description": "灵枢-暖光工坊无状态 BYOK CORS 代理（Hono）",
