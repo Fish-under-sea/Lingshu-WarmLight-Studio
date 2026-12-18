@@ -47,6 +47,19 @@ export default defineConfig(({ mode }) => {
       // 开发与构建时直接使用 @lingshu/shared 的 TypeScript 源码
       conditions: ["lingshu-source"]
     },
+    build: {
+      rollupOptions: {
+        output: {
+          // 第三方依赖按更新频率拆包，业务代码更新时用户无需重新下载框架
+          manualChunks(id) {
+            if (!id.includes("node_modules")) return undefined;
+            if (/[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/.test(id)) return "vendor-react";
+            if (/[\\/](dexie|dexie-react-hooks|zod)[\\/]/.test(id)) return "vendor-data";
+            return undefined;
+          }
+        }
+      }
+    },
     optimizeDeps: {
       // 预先打包，避免首次访问新页面时依赖重新优化导致的「Invalid hook call」
       include: ["react", "react-dom", "react-dom/client", "react-router-dom", "dexie", "dexie-react-hooks", "lucide-react", "modern-screenshot", "jszip"]

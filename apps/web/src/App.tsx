@@ -1,17 +1,27 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { PresetHashImporter } from "./components/settings/PresetHashImporter";
 import { AppShell } from "./components/shell/AppShell";
 import { ensureSeedTemplatesLoaded } from "./db/seed";
 import { useGatewayContext } from "./gateway/client";
-import { CopywritingPage } from "./pages/CopywritingPage";
 import { CreateWorkbenchPage } from "./pages/CreateWorkbenchPage";
-import { MobileSlidesPage } from "./pages/MobileSlidesPage";
-import { SongwritingPage } from "./pages/SongwritingPage";
-import { DouyinSopPage } from "./pages/DouyinSopPage";
-import { WorksHistoryPage } from "./pages/WorksHistoryPage";
-import { SettingsPage } from "./pages/SettingsPage";
-import { StoreProfilePage } from "./pages/StoreProfilePage";
+
+// 首页（创作工作台）随主包加载，其余页面按路由拆分，减小首屏体积
+const CopywritingPage = lazy(() => import("./pages/CopywritingPage").then((module) => ({ default: module.CopywritingPage })));
+const MobileSlidesPage = lazy(() => import("./pages/MobileSlidesPage").then((module) => ({ default: module.MobileSlidesPage })));
+const SongwritingPage = lazy(() => import("./pages/SongwritingPage").then((module) => ({ default: module.SongwritingPage })));
+const DouyinSopPage = lazy(() => import("./pages/DouyinSopPage").then((module) => ({ default: module.DouyinSopPage })));
+const WorksHistoryPage = lazy(() => import("./pages/WorksHistoryPage").then((module) => ({ default: module.WorksHistoryPage })));
+const SettingsPage = lazy(() => import("./pages/SettingsPage").then((module) => ({ default: module.SettingsPage })));
+const StoreProfilePage = lazy(() => import("./pages/StoreProfilePage").then((module) => ({ default: module.StoreProfilePage })));
+
+function RouteFallback() {
+  return (
+    <div className="grid place-items-center py-20" role="status">
+      <span className="ls-spinner" aria-hidden="true" />
+    </div>
+  );
+}
 
 /** 路由表：页面在各自实现时注册到这里。 */
 export function App() {
@@ -25,18 +35,20 @@ export function App() {
 
   return (
     <AppShell runtimeMode={runtimeMode}>
-      <Routes>
-        <Route path="/" element={<Navigate to="/create" replace />} />
-        <Route path="/create" element={<CreateWorkbenchPage />} />
-        <Route path="/create/copywriting" element={<CopywritingPage />} />
-        <Route path="/create/slides" element={<MobileSlidesPage />} />
-        <Route path="/create/songwriting" element={<SongwritingPage />} />
-        <Route path="/create/douyin-sop" element={<DouyinSopPage />} />
-        <Route path="/works" element={<WorksHistoryPage />} />
-        <Route path="/store" element={<StoreProfilePage />} />
-        <Route path="/settings" element={<SettingsPage />} />
-        <Route path="*" element={<Navigate to="/create" replace />} />
-      </Routes>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
+          <Route path="/" element={<Navigate to="/create" replace />} />
+          <Route path="/create" element={<CreateWorkbenchPage />} />
+          <Route path="/create/copywriting" element={<CopywritingPage />} />
+          <Route path="/create/slides" element={<MobileSlidesPage />} />
+          <Route path="/create/songwriting" element={<SongwritingPage />} />
+          <Route path="/create/douyin-sop" element={<DouyinSopPage />} />
+          <Route path="/works" element={<WorksHistoryPage />} />
+          <Route path="/store" element={<StoreProfilePage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="*" element={<Navigate to="/create" replace />} />
+        </Routes>
+      </Suspense>
       <PresetHashImporter />
     </AppShell>
   );
