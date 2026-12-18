@@ -1,0 +1,146 @@
+/*
+ * 灵枢-暖光工坊 设计令牌（净室自研）
+ * 颜色、排版与尺寸。玻璃材质见 liquid-glass.css，动效见 motion.css，长辈模式覆写见 elder.css。
+ * 注意：scripts/check-contrast.mjs 会解析本文件中的 --text-* 与 --glass-* 数值做对比度校验。
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* 背景与光斑 */
+  --bg-canvas: #eef0f6;
+  --aurora-1: rgba(255, 138, 61, 0.55);
+  --aurora-2: rgba(255, 95, 162, 0.42);
+  --aurora-3: rgba(56, 189, 248, 0.45);
+  --aurora-4: rgba(139, 92, 246, 0.38);
+
+  /* 玻璃底色（rgb 三元组，alpha 由材质档位决定） */
+  --glass-tint: 255 255 255;
+  --glass-alpha-thin: 0.38;
+  --glass-alpha-regular: 0.52;
+  --glass-alpha-thick: 0.68;
+  --glass-solid: #ffffff;
+  --glass-solid-subtle: #f6f4f1;
+
+  /* 镜面描边与高光 */
+  --rim-strong: rgba(255, 255, 255, 0.95);
+  --rim-weak: rgba(255, 255, 255, 0.18);
+  --rim-edge: rgba(255, 255, 255, 0.6);
+  --hairline: rgba(20, 21, 27, 0.08);
+  --inner-highlight: rgba(255, 255, 255, 0.85);
+  --caustic: rgba(255, 255, 255, 0.55);
+  --shadow-contact: 0 1px 2px rgba(31, 27, 46, 0.06), 0 2px 6px -1px rgba(31, 27, 46, 0.06);
+  --shadow-ambient: 0 18px 44px -14px rgba(46, 38, 74, 0.22);
+
+  /* 文字 */
+  --text-primary: #14151b;
+  --text-secondary: #3b3e4c;
+  --text-muted: #5a5e6e;
+
+  /* 品牌与语义色 */
+  --accent: #c2410c;
+  --accent-2: #be185d;
+  --accent-soft: rgba(234, 88, 12, 0.12);
+  --on-accent: #ffffff;
+  --accent-glow: rgba(234, 88, 12, 0.38);
+
+  --status-success: #15803d;
+  --status-success-soft: rgba(22, 163, 74, 0.14);
+  --status-warning: #b45309;
+  --status-warning-soft: rgba(245, 158, 11, 0.18);
+  --status-danger: #b91c1c;
+  --status-danger-soft: rgba(220, 38, 38, 0.12);
+
+  --focus-ring: 0 0 0 3px rgba(194, 65, 12, 0.45);
+
+  /* 排版 */
+  --font-scale: 1;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fs-h1: calc(1.625rem * var(--font-scale)); /* 26px */
+  --fs-h2: calc(1.1875rem * var(--font-scale)); /* 19px */
+  --fs-h3: calc(1.0625rem * var(--font-scale)); /* 17px */
+  --fs-body: calc(0.9375rem * var(--font-scale)); /* 15px */
+  --fs-label: calc(0.8125rem * var(--font-scale)); /* 13px */
+  --fs-caption: calc(0.75rem * var(--font-scale)); /* 12px */
+  --lh-reading: 1.6;
+
+  /* 尺寸 */
+  --tap-min: 40px;
+  --btn-h: 44px;
+  --btn-h-primary: 48px;
+  --radius-card: 24px;
+  --radius-btn: 14px;
+  --nav-dock-h: 68px;
+  --side-rail-w: 232px;
+  --content-max: 1200px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #07080d;
+  --aurora-1: rgba(249, 115, 22, 0.4);
+  --aurora-2: rgba(236, 72, 153, 0.3);
+  --aurora-3: rgba(14, 165, 233, 0.32);
+  --aurora-4: rgba(139, 92, 246, 0.36);
+
+  --glass-tint: 22 24 34;
+  --glass-alpha-thin: 0.32;
+  --glass-alpha-regular: 0.46;
+  --glass-alpha-thick: 0.62;
+  --glass-solid: #161822;
+  --glass-solid-subtle: #1f2230;
+
+  --rim-strong: rgba(255, 255, 255, 0.34);
+  --rim-weak: rgba(255, 255, 255, 0.04);
+  --rim-edge: rgba(255, 255, 255, 0.16);
+  --hairline: rgba(255, 255, 255, 0.07);
+  --inner-highlight: rgba(255, 255, 255, 0.16);
+  --caustic: rgba(255, 255, 255, 0.12);
+  --shadow-contact: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 8px -2px rgba(0, 0, 0, 0.45);
+  --shadow-ambient: 0 22px 50px -16px rgba(0, 0, 0, 0.7);
+
+  --text-primary: #f5f6fa;
+  --text-secondary: #d3d7e2;
+  --text-muted: #a6aec0;
+
+  --accent: #fb923c;
+  --accent-2: #f472b6;
+  --accent-soft: rgba(251, 146, 60, 0.16);
+  --on-accent: #14151b;
+  --accent-glow: rgba(251, 146, 60, 0.32);
+
+  --status-success: #4ade80;
+  --status-success-soft: rgba(74, 222, 128, 0.14);
+  --status-warning: #fbbf24;
+  --status-warning-soft: rgba(251, 191, 36, 0.16);
+  --status-danger: #f87171;
+  --status-danger-soft: rgba(248, 113, 113, 0.14);
+
+  --focus-ring: 0 0 0 3px rgba(251, 146, 60, 0.55);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-reading);
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
