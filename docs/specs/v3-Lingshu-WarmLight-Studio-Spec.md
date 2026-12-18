@@ -141,13 +141,17 @@ node scripts/check-contrast.mjs
 
 ### 2.4 SVG 边缘折射（Chromium 渐进增强）
 
-- 组件 `LiquidGlassFilters` 在 `<body>` 中挂载一个隐藏的 `<svg>`，定义滤镜 `#ls-refract`：
-  - 用两张 `feImage` 位移图，`primitiveUnits="objectBoundingBox"`。R 通道是水平方向的边缘斜坡，G 通道是垂直方向的边缘斜坡，中心为中性值 `128`。
-  - 两张图用 `feComposite arithmetic` 相加后送入 `feDisplacementMap`。
-  - 效果是玻璃边缘约 8% 宽度内的背景向内弯折，形成透镜感。
-- 只有当 `navigator.userAgentData.brands` 中包含 `Chromium` 时，才在根节点上设置 `data-glass-engine="refract"`，并在 `.lg` 上启用 `backdrop-filter: url(#ls-refract) blur(...) saturate(...)`。
+> 实现修订（v3.0 落地时实测）：在 `backdrop-filter` 中引用的 SVG 滤镜**不支持** `primitiveUnits="objectBoundingBox"` 尺寸的 `feImage`，位移图不会随元素缩放。因此改为「每块玻璃一张按像素尺寸生成的位移图」。
+
+- 组件 `LiquidGlassFilters` 在 `<body>` 中挂载一个隐藏的 `<svg>`，作为全部折射滤镜的注册表：
+  - 需要折射的玻璃（`<Glass refract>`）通过 `useRefraction` 钩子，用 `ResizeObserver` 读取自身像素尺寸，向注册表登记一个独立滤镜 `#ls-refract-<id>`，并把 `url(#…)` 写入 CSS 变量 `--lg-refract-url`。
+  - 每个滤镜用一张按该元素实际宽高生成的 SVG 位移图（`feImage` 引用 data URL）：R 通道是水平方向的边缘斜坡，G 通道是垂直方向的边缘斜坡，中心为中性值 `128`，斜坡为透镜式非线性曲线。
+  - 默认边缘宽度 `18px`（不超过元素短边的 1/3），位移强度 `scale = 26`，送入 `feDisplacementMap`，让玻璃边缘一圈的背景向内弯折，形成透镜感。
+  - 元素尺寸变化时重新生成位移图；元素卸载时注销滤镜。
+- 只有当 `navigator.userAgentData.brands` 中包含 `Chromium` 时，才在根节点上设置 `data-glass-engine="refract"`；启用条件为 `[data-glass="liquid"][data-glass-engine="refract"][data-elder="off"] .lg[data-refract="on"]`，此时 `backdrop-filter: var(--lg-refract-url) blur(...) saturate(...)`。
 - Safari / Firefox 设置 `data-glass-engine="css"`，只用纯 CSS 模糊，不出现视觉错误。
 - 「磨砂」「实心」材质、长辈模式、`prefers-reduced-transparency` 这几种情况一律不启用折射。
+- 折射只用于少量视觉焦点玻璃（侧栏、悬浮底栏、Sheet 弹层、语音输入卡），普通卡片不启用，控制滤镜数量与 GPU 开销。
 
 ### 2.5 弹簧动效令牌（`apps/web/src/styles/motion.css`）
 
@@ -166,10 +170,12 @@ node scripts/check-contrast.mjs
 | :--- | :--- | :--- | :--- |
 | `--text-primary` | `#14151B` | `#F5F6FA` | 在 thick 玻璃最坏合成背景上对比度 ≥ 12:1 |
 | `--text-secondary` | `#3B3E4C` | `#D3D7E2` | ≥ 7:1 |
-| `--text-muted` | `#5A5E6E` | `#A6AEC0` | ≥ 4.5:1（在 thin 档上也成立） |
-| `--accent` | `#C2410C` | `#FB923C` | 品牌暖橙 |
+| `--text-muted` | `#5A5E6E` | `#B9C0CF` | 在 regular 档最坏背景上 ≥ 4.5:1 |
+| `--accent` | `#C2410C` | `#FB923C` | 品牌暖橙（按钮渐变等填充） |
+| `--accent-ink` | `#9A3412` | `#FDBA74` | 强调色用作文字时的版本（Tailwind `text-accent`），≥ 4.5:1 |
 | `--accent-2` | `#BE185D` | `#F472B6` | 渐变第二色 |
 | `--on-accent` | `#FFFFFF` | `#14151B` | 主按钮文字，对比度 ≥ 4.5:1 |
+| `--status-success` / `--status-warning` | `#166534` / `#92400E` | `#86EFAC` / `#FCD34D` | 状态角标文字（压在各自的 soft 底色上），≥ 4.5:1 |
 
 主按钮背景使用 `--accent → --accent-2` 渐变，外加 `inset` 顶部高光与彩色投影，做成「彩色液态玻璃胶囊」的效果。
 
@@ -289,7 +295,7 @@ node scripts/check-contrast.mjs
 | `package.json` / `pnpm-workspace.yaml` / `tsconfig.base.json` / `.gitignore` / `.editorconfig` / `.npmrc` | 根工程 |
 | `THIRD_PARTY_NOTICES.md` / `README.md` | 合规声明 / 运行与演示手册 |
 | `scripts/verify-zero-agpl.mjs` | 违禁包、违禁词、硬编码密钥、空 catch、依赖许可证白名单扫描 |
-| `scripts/check-contrast.mjs` | 读取 `tokens.css`，按玻璃 alpha 在最坏合成背景上计算 WCAG 对比度 |
+| `scripts/check-contrast.mjs` | 解析 `tokens.css` / `liquid-glass.css` / `elder.css`，按「光斑峰值 → backdrop 增饱和 → 玻璃底色 → 焦散」的最坏合成背景计算 WCAG 对比度（12 种外观组合 × 正文 / 次级 / 弱化 / 强调 / 角标 / 按钮 / 提词器） |
 | `scripts/gen-icons.mjs` | 用 Node 自带的 zlib 编码 PNG，程序化绘制原创灯笼图标 |
 | `packages/shared/src/brand.ts` | `BrandConfig`, `APP_BRAND_CONFIG` |
 | `packages/shared/src/schema/index.ts` | 沿用 v2 的全部接口 + Zod 校验器：`StoreProfileSchema`, `SlideDeckPayloadSchema`, `DouyinStoryboardSchema` |
@@ -346,7 +352,7 @@ node scripts/check-contrast.mjs
 | 文案完整性 | 运行 `pnpm -r typecheck` | `ELDER_COPY` 缺少任何 key 时编译失败 |
 | 响应式 | 在 375 / 390 / 1280px 下检查 | 无横向滚动；`<1024px` 显示底栏，`≥1024px` 显示侧栏 |
 | 首帧无闪烁 | 系统深色 + 硬刷新 | 首帧背景即为 `#07080D` |
-| 对比度 | 运行 `node scripts/check-contrast.mjs` | 正文在所有档位与主题下 ≥ 4.5:1，退出码为 0 |
+| 对比度 | 运行 `pnpm verify:contrast` | 正文、次级 / 弱化 / 强调色文字与状态角标在所有档位与主题下 ≥ 4.5:1，长辈模式 thick 正文 ≥ 7:1，退出码为 0 |
 
 ## 8. 12·25 演示剧本（v3）
 
