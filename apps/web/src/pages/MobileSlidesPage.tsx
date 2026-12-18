@@ -1,4 +1,4 @@
-import { LayoutTemplate, RefreshCw } from "lucide-react";
+import { Download, FileArchive, LayoutTemplate, RefreshCw } from "lucide-react";
 import {
   SlideListFromModelSchema,
   type SlideAspectRatio,
@@ -16,6 +16,7 @@ import { cx } from "../components/glass/Glass";
 import { GlassButton } from "../components/glass/GlassButton";
 import { GlassCard } from "../components/glass/GlassCard";
 import { SLIDE_SIZE, SlideCanvas } from "../components/slides/SlideCanvas";
+import { exportSlidesZip, renderSlidePng, safeFileStem, triggerDownload } from "../components/slides/exportSlides";
 import { TextAreaField, TextField } from "../components/ui/Field";
 import { PageHeader } from "../components/ui/PageHeader";
 import { Segmented } from "../components/ui/Segmented";
@@ -90,6 +91,8 @@ export function MobileSlidesPage() {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const [scrollerWidth, setScrollerWidth] = useState(320);
   const slideNodes = useRef<Array<HTMLDivElement | null>>([]);
+  const [exporting, setExporting] = useState<"page" | "all" | null>(null);
+  const [savedImage, setSavedImage] = useState<string | null>(null);
 
   useEffect(() => {
     if (drafts.project && !idea) setIdea(drafts.project.rawUserIdea);
@@ -187,6 +190,42 @@ export function MobileSlidesPage() {
     setCurrentPage(Math.min(deck.slides.length - 1, Math.max(0, Math.round(scroller.scrollLeft / step))));
   };
 
+  const fileStem = safeFileStem(drafts.project?.titleZh ?? idea);
+
+  const exportCurrent = async () => {
+    const node = slideNodes.current[currentPage];
+    if (!node || exporting) return;
+    setExporting("page");
+    try {
+      const png = await renderSlidePng(node);
+      triggerDownload(png, `${fileStem}-${String(currentPage + 1).padStart(2, "0")}.png`);
+      setSavedImage(png);
+      toast(copy.slides.exported, "success");
+    } catch (error) {
+      console.warn("[slides] 单页导出失败", error);
+      toast(copy.slides.exportFailed, "warning");
+    } finally {
+      setExporting(null);
+    }
+  };
+
+  const exportAll = async () => {
+    if (!deck || exporting) return;
+    const nodes = deck.slides.map((_, index) => slideNodes.current[index]).filter((node): node is HTMLDivElement => Boolean(node));
+    if (nodes.length === 0) return;
+    setExporting("all");
+    try {
+      const zip = await exportSlidesZip(nodes, fileStem);
+      triggerDownload(URL.createObjectURL(zip), `${fileStem}.zip`);
+      toast(copy.slides.exported, "success");
+    } catch (error) {
+      console.warn("[slides] ZIP 导出失败", error);
+      toast(copy.slides.exportFailed, "warning");
+    } finally {
+      setExporting(null);
+    }
+  };
+
   const themeOptions = (elderMode ? THEME_ORDER.slice(0, 2) : THEME_ORDER).map((id) => ({ value: id, label: copy.slides.themes[id] }));
 
   return (
@@ -280,6 +319,30 @@ export function MobileSlidesPage() {
                 <p className="text-center text-label font-semibold text-ink-3" aria-live="polite">
                   {copy.slides.pageOf(currentPage + 1, deck.slides.length)}
                 </p>
+                <div className={cx("mt-3 grid gap-3", !elderMode && "sm:grid-cols-2")}>
+                  <GlassButton
+                    variant={elderMode ? "primary" : "glass"}
+                    size={elderMode ? "lg" : "md"}
+                    block
+                    loading={exporting === "page"}
+                    disabled={exporting !== null}
+                    onClick={() => void exportCurrent()}
+                    icon={<Download aria-hidden="true" size={18} />}
+                  >
+                    {exporting === "page" ? copy.slides.exporting : copy.slides.exportCurrent}
+                  </GlassButton>
+                  <GlassButton
+                    variant={elderMode ? "glass" : "primary"}
+                    size={elderMode ? "lg" : "md"}
+                    block
+                    loading={exporting === "all"}
+                    disabled={exporting !== null}
+                    onClick={() => void exportAll()}
+                    icon={<FileArchive aria-hidden="true" size={18} />}
+                  >
+                    {exporting === "all" ? copy.slides.exporting : copy.slides.exportAll}
+                  </GlassButton>
+                </div>
               </>
             ) : (
               <p className="text-body text-ink-3">{copy.slides.emptyHint}</p>
@@ -321,6 +384,19 @@ export function MobileSlidesPage() {
               onChange={(event) => setEdit({ ...edit, body: event.target.value })}
             />
             <TextField label={copy.slides.badgeLabel} value={edit.badge} maxLength={16} onChange={(event) => setEdit({ ...edit, badge: event.target.value })} />
+          </div>
+        ) : null}
+      </Sheet>
+
+      <Sheet open={savedImage !== null} onClose={() => setSavedImage(null)} title={copy.slides.longPressTitle} closeLabel={copy.common.close}>
+        {savedImage ? (
+          <div className="flex flex-col items-center gap-3 pb-2">
+            <p className="text-body text-ink-2">{copy.slides.longPressHint}</p>
+            <img
+              src={savedImage}
+              alt={copy.slides.longPressTitle}
+              className="max-h-[56vh] w-auto rounded-[14px] shadow-[0_12px_30px_-14px_rgba(0,0,0,0.5)]"
+            />
           </div>
         ) : null}
       </Sheet>
