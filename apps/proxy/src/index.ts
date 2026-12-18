@@ -9,6 +9,7 @@ import { chatRouter } from "./routes/chat.js";
 import { healthRouter } from "./routes/health.js";
 import { imageRouter } from "./routes/image.js";
 import { musicRouter } from "./routes/music.js";
+import { videoRouter } from "./routes/video.js";
 import { respondError } from "./upstream.js";
 
 /** 允许的前端来源：本机任意端口的开发服务器，以及通过环境变量追加的部署域名。 */
@@ -42,6 +43,7 @@ app.route("/api/v1/health", healthRouter);
 app.route("/api/v1/chat", chatRouter);
 app.route("/api/v1/image", imageRouter);
 app.route("/api/v1/music", musicRouter);
+app.route("/api/v1/video", videoRouter);
 
 app.notFound((c) => c.json({ ok: false, errorCode: "BAD_REQUEST", messagePlainZh: "接口不存在", httpStatus: 404 }, 404));
 app.onError((error, c) => {
