@@ -38,7 +38,13 @@ const ALLOWED_NOTICE_FILES = new Set([
   "v3-Lingshu-WarmLight-Studio-Spec.md"
 ]);
 
-const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "dev-dist", ".vite", "coverage"]);
+const SKIP_DIRS = new Set([
+  "node_modules", ".git", "dist", "dev-dist", ".vite", "coverage",
+  // 安卓构建产物与 Gradle 缓存
+  "build", ".gradle", "capacitor-cordova-android-plugins"
+]);
+// 由 `cap sync` 从 dist 复制而来的 web 产物（已被 .gitignore 忽略），源码已在上面扫描过
+const SKIP_PATHS = new Set([path.join("apps", "web", "android", "app", "src", "main", "assets", "public")]);
 const TEXT_EXTENSIONS = new Set([
   ".ts", ".tsx", ".js", ".mjs", ".cjs", ".jsx", ".json", ".css", ".html",
   ".md", ".yaml", ".yml", ".svg", ".txt", ""
@@ -48,6 +54,7 @@ function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (SKIP_DIRS.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
+    if (SKIP_PATHS.has(path.relative(ROOT, full))) continue;
     if (entry.isDirectory()) walk(full, out);
     else out.push(full);
   }
