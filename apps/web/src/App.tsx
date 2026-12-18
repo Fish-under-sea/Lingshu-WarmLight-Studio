@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
+import { PresetHashImporter } from "./components/settings/PresetHashImporter";
 import { AppShell } from "./components/shell/AppShell";
 import { ensureSeedTemplatesLoaded } from "./db/seed";
 import { useGatewayContext } from "./gateway/client";
@@ -36,6 +37,7 @@ export function App() {
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/create" replace />} />
       </Routes>
+      <PresetHashImporter />
     </AppShell>
   );
 }

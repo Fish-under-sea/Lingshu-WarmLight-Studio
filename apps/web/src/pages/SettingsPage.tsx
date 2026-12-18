@@ -1,4 +1,5 @@
 import { AppearanceSection } from "../components/settings/AppearanceSection";
+import { ByokSection } from "../components/settings/ByokSection";
 import { cx } from "../components/glass/Glass";
 import { PageHeader } from "../components/ui/PageHeader";
 import { useCopy } from "../copy/useCopy";
@@ -14,6 +15,9 @@ export function SettingsPage() {
       <div className={cx("grid items-start gap-4", !elderMode && "lg:grid-cols-2")}>
         <div className="flex flex-col gap-4">
           <AppearanceSection />
+        </div>
+        <div className="flex flex-col gap-4">
+          <ByokSection />
         </div>
       </div>
     </>

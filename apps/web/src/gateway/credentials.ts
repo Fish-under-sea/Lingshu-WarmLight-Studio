@@ -151,6 +151,12 @@ export function defaultEndpointFor(capability: ProviderCapability): EndpointSett
   };
 }
 
+/** 导入口令：同类能力覆盖，其余保留；演示开关以口令为准。 */
+export function importPresetSettings(imported: ByokSettings): void {
+  const current = loadByokSettings();
+  saveByokSettings({ demoMode: imported.demoMode, endpoints: { ...current.endpoints, ...imported.endpoints } });
+}
+
 /* ---------------- 配置口令：#preset=<base64url> 与粘贴导入 ---------------- */
 
 export interface PresetPayloadV1 {
