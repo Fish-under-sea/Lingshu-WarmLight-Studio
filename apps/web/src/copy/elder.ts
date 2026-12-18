@@ -252,5 +252,31 @@ export const ELDER_COPY: CopyDict = {
     emptyBody: "去「创作」那里说一句话，做好的东西会自动存到这里。",
     emptyAction: "去做一个",
     untitled: "没起名字的"
+  },
+  settings: {
+    title: "设置",
+    subtitle: "调字大小、换颜色、开通 AI",
+    appearanceTitle: "看起来的样子",
+    themeLabel: "白天黑夜",
+    themes: { system: "跟着手机", light: "白色", dark: "黑色" },
+    glassLabel: "界面质感",
+    glassModes: { liquid: "透亮", frost: "磨砂", solid: "省电" },
+    glassDesc: {
+      liquid: "透亮的玻璃样子",
+      frost: "磨砂玻璃，字更清楚",
+      solid: "不透明，最省电，老手机选这个"
+    },
+    glassEngineRefract: "这台手机能显示最好看的效果",
+    glassEngineCss: "这台手机显示普通效果",
+    glassElderNote: "长辈模式下已经自动换成最清楚的样子了",
+    elderTitle: "长辈模式",
+    elderSwitch: "长辈模式",
+    elderSwitchDesc: "字大、按钮大、说的都是大白话。关掉就恢复普通样子",
+    elderIncludesTitle: "打开后会这样",
+    elderIncludes: ["字和按钮都变大，背景不乱动", "说的都是大白话", "能直接说话打字，还能念给你听", "只留下最常用的几个按钮"],
+    elderFontLabel: "字要多大",
+    elderFonts: { large: "大字", xl: "特大字" },
+    elderOnToast: "长辈模式打开了",
+    elderOffToast: "长辈模式关掉了"
   }
 };

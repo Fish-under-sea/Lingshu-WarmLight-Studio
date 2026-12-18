@@ -9,6 +9,7 @@ import { MobileSlidesPage } from "./pages/MobileSlidesPage";
 import { SongwritingPage } from "./pages/SongwritingPage";
 import { DouyinSopPage } from "./pages/DouyinSopPage";
 import { WorksHistoryPage } from "./pages/WorksHistoryPage";
+import { SettingsPage } from "./pages/SettingsPage";
 import { StoreProfilePage } from "./pages/StoreProfilePage";
 
 /** 路由表：页面在各自实现时注册到这里。 */
@@ -32,6 +33,7 @@ export function App() {
         <Route path="/create/douyin-sop" element={<DouyinSopPage />} />
         <Route path="/works" element={<WorksHistoryPage />} />
         <Route path="/store" element={<StoreProfilePage />} />
+        <Route path="/settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/create" replace />} />
       </Routes>
     </AppShell>

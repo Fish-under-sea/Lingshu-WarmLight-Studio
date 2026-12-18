@@ -252,5 +252,31 @@ export const STANDARD_COPY: CopyDict = {
     emptyBody: "去创作页输入一句话，生成的内容会自动保存到这里。",
     emptyAction: "开始创作",
     untitled: "未命名作品"
+  },
+  settings: {
+    title: "设置",
+    subtitle: "外观、长辈模式与 AI 服务",
+    appearanceTitle: "外观",
+    themeLabel: "主题",
+    themes: { system: "跟随系统", light: "浅色", dark: "深色" },
+    glassLabel: "玻璃材质",
+    glassModes: { liquid: "液态", frost: "磨砂", solid: "实心省电" },
+    glassDesc: {
+      liquid: "高通透液态玻璃，带镜面高光与动态光斑",
+      frost: "更高不透明度的磨砂玻璃，文字更稳",
+      solid: "关闭模糊与动画，适合低端设备与省电"
+    },
+    glassEngineRefract: "当前浏览器支持边缘折射增强",
+    glassEngineCss: "当前浏览器使用纯 CSS 玻璃（不支持折射增强）",
+    glassElderNote: "长辈模式开启时自动使用高清晰材质",
+    elderTitle: "长辈模式",
+    elderSwitch: "开启长辈模式",
+    elderSwitchDesc: "为长辈或不熟悉手机的用户优化：更大更清楚、说话更直白",
+    elderIncludesTitle: "开启后包含",
+    elderIncludes: ["大字号、大按钮、高对比材质，关闭动态背景", "全站改用大白话文案", "语音输入优先，朗读按钮常驻，提词器大字", "首页只保留常用入口，隐藏进阶选项"],
+    elderFontLabel: "字号",
+    elderFonts: { large: "大（1.2 倍）", xl: "特大（1.35 倍）" },
+    elderOnToast: "已开启长辈模式",
+    elderOffToast: "已关闭长辈模式"
   }
 };

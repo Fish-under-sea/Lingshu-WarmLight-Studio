@@ -243,4 +243,26 @@ export interface CopyDict {
     emptyAction: string;
     untitled: string;
   };
+  settings: {
+    title: string;
+    subtitle: string;
+    appearanceTitle: string;
+    themeLabel: string;
+    themes: Record<"system" | "light" | "dark", string>;
+    glassLabel: string;
+    glassModes: Record<"liquid" | "frost" | "solid", string>;
+    glassDesc: Record<"liquid" | "frost" | "solid", string>;
+    glassEngineRefract: string;
+    glassEngineCss: string;
+    glassElderNote: string;
+    elderTitle: string;
+    elderSwitch: string;
+    elderSwitchDesc: string;
+    elderIncludesTitle: string;
+    elderIncludes: string[];
+    elderFontLabel: string;
+    elderFonts: Record<"large" | "xl", string>;
+    elderOnToast: string;
+    elderOffToast: string;
+  };
 }
