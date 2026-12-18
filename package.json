@@ -1,0 +1,25 @@
+{
+  "name": "@lingshu/root",
+  "version": "3.0.0",
+  "private": true,
+  "description": "灵枢-暖光工坊（Lingshu WarmLight Studio）—— 一句话生成整套宣传素材的 AI 工作台",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter @lingshu/proxy --filter @lingshu/web dev",
+    "dev:web": "pnpm --filter @lingshu/web dev",
+    "dev:proxy": "pnpm --filter @lingshu/proxy dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "verify:license": "node scripts/verify-zero-agpl.mjs",
+    "verify:contrast": "node scripts/check-contrast.mjs",
+    "verify:all": "pnpm verify:license && pnpm typecheck && pnpm build && pnpm verify:contrast"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
