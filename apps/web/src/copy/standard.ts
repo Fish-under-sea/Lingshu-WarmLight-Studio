@@ -65,4 +65,29 @@ export const STANDARD_COPY: CopyDict = {
     normalSize: "标准字号",
     exit: "退出"
   }
+,
+  store: {
+    title: "店铺资料",
+    subtitle: "填写一次，生成文案、海报与脚本时自动带上",
+    nameLabel: "店铺名称",
+    namePlaceholder: "例如：老张社区鲜肉铺",
+    categoryLabel: "主营品类",
+    categoryPlaceholder: "例如：鲜肉与家常熟食",
+    pointsLabel: "核心卖点",
+    pointsPlaceholder: "每行一条，例如：每天清晨到货",
+    pointsHint: "最多 8 条，每条不超过 80 字",
+    promoLabel: "近期优惠",
+    promoPlaceholder: "例如：周末买满 50 元送香葱",
+    addressLabel: "地址与联系方式",
+    addressPlaceholder: "例如：幸福里社区东门第 3 间 · 早 6 点到晚 7 点",
+    autoInjectLabel: "生成时自动带上店铺信息",
+    autoInjectHint: "关闭后，生成内容不会引用店名、优惠与地址",
+    save: "保存店铺资料",
+    saved: "店铺资料已保存",
+    fillSample: "填入示例店铺",
+    sampleFilled: "已填入示例，可以按需修改后保存",
+    nameRequired: "请先填写店铺名称",
+    linked: (name) => `已关联：${name}`,
+    notLinked: "填写店铺资料，生成内容会自动带上"
+  }
 };

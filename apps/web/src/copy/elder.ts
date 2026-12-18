@@ -65,4 +65,29 @@ export const ELDER_COPY: CopyDict = {
     normalSize: "字小一点",
     exit: "不看了"
   }
+,
+  store: {
+    title: "我家店铺记忆卡",
+    subtitle: "填一次就记住了，以后写词、做海报都会自动带上",
+    nameLabel: "店名招牌",
+    namePlaceholder: "比如：老张社区鲜肉铺",
+    categoryLabel: "主要卖什么",
+    categoryPlaceholder: "比如：鲜肉、卤味",
+    pointsLabel: "拿手卖点（一行写一条）",
+    pointsPlaceholder: "比如：每天早上新鲜到货",
+    pointsHint: "想到几条写几条，最多 8 条",
+    promoLabel: "最近有什么优惠",
+    promoPlaceholder: "比如：周末买满 50 块送一把香葱",
+    addressLabel: "店在哪、怎么联系",
+    addressPlaceholder: "比如：幸福里东门第 3 间，早 6 点到晚 7 点",
+    autoInjectLabel: "自动带上我家店信息",
+    autoInjectHint: "打开后，AI 写东西时会自动写上您的店名和优惠",
+    save: "保存我家店铺信息",
+    saved: "记住了！以后会自动带上",
+    fillSample: "先用示例店铺试试",
+    sampleFilled: "示例填好了，改成您家的再保存",
+    nameRequired: "先写上店名招牌哦",
+    linked: (name) => `已带上【${name}】招牌信息（点此修改）`,
+    notLinked: "点此填一次自家店名，以后写词自动带上"
+  }
 };

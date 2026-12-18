@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/shell/AppShell";
 import { ensureSeedTemplatesLoaded } from "./db/seed";
 import { useGatewayContext } from "./gateway/client";
+import { StoreProfilePage } from "./pages/StoreProfilePage";
 
 /** 路由表：页面在各自实现时注册到这里。 */
 export function App() {
@@ -18,6 +19,7 @@ export function App() {
     <AppShell runtimeMode={runtimeMode}>
       <Routes>
         <Route path="/" element={<Navigate to="/create" replace />} />
+        <Route path="/store" element={<StoreProfilePage />} />
         <Route path="*" element={<Navigate to="/create" replace />} />
       </Routes>
     </AppShell>

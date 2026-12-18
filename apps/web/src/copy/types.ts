@@ -65,4 +65,28 @@ export interface CopyDict {
     normalSize: string;
     exit: string;
   };
+  store: {
+    title: string;
+    subtitle: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    categoryLabel: string;
+    categoryPlaceholder: string;
+    pointsLabel: string;
+    pointsPlaceholder: string;
+    pointsHint: string;
+    promoLabel: string;
+    promoPlaceholder: string;
+    addressLabel: string;
+    addressPlaceholder: string;
+    autoInjectLabel: string;
+    autoInjectHint: string;
+    save: string;
+    saved: string;
+    fillSample: string;
+    sampleFilled: string;
+    nameRequired: string;
+    linked: (storeName: string) => string;
+    notLinked: string;
+  };
 }
