@@ -30,12 +30,12 @@ export function UndoRollbackBar({ versionNumber, onRollback, busy = false, class
           className
         )}
       >
-        <span className="min-w-0 flex-1 text-body font-semibold text-ink">{copy.undo.label(versionNumber)}</span>
+        <span className="min-w-0 grow basis-[12em] text-body font-semibold text-ink">{copy.undo.label(versionNumber)}</span>
         <button
           type="button"
           onClick={onRollback}
           disabled={busy}
-          className="ls-press inline-flex min-h-btn items-center gap-2 rounded-btn bg-[var(--status-warning)] px-4 text-body font-bold text-white disabled:opacity-60"
+          className="ls-press inline-flex min-h-btn grow items-center justify-center gap-2 rounded-btn bg-[var(--status-warning)] px-4 text-body font-bold text-white disabled:opacity-60"
         >
           <Undo2 aria-hidden="true" size={22} />
           {copy.undo.action(versionNumber)}
