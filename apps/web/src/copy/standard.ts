@@ -175,5 +175,38 @@ export const STANDARD_COPY: CopyDict = {
     exportFailed: "导出失败，请重试",
     longPressTitle: "保存图片",
     longPressHint: "如果没有自动下载（例如在微信内），长按图片选择「保存到相册」。"
+  },
+  song: {
+    title: "顺口溜配乐",
+    subtitle: "押韵好记的宣传顺口溜，可直接生成配乐",
+    ideaLabel: "顺口溜主题",
+    ideaPlaceholder: "例如：自家卤味下午出锅，满 30 送豆干",
+    styleLabel: "曲风",
+    styles: {
+      festive_gong: { title: "喜庆锣鼓", desc: "快板节奏，适合门口循环" },
+      folk_story: { title: "民谣故事", desc: "舒缓亲切，带画面感" },
+      catchy_short: { title: "轻快洗脑", desc: "短句重复，适合 15 秒 BGM" }
+    },
+    generate: "生成顺口溜",
+    regenerate: "换一版",
+    needIdea: "请先填写顺口溜主题",
+    lyricsTitle: "歌词",
+    emptyHint: "选择曲风并填写主题后生成，歌词会显示在这里。",
+    stylePromptLabel: "配乐描述",
+    copyLyrics: "复制歌词",
+    readLyrics: "朗读试听",
+    reasonGenerated: "生成顺口溜",
+    reasonMusic: "生成配乐",
+    musicTitle: "AI 配乐",
+    musicGenerate: "生成配乐",
+    musicQueued: "已提交，排队中…",
+    musicRunning: (seconds) => `配乐生成中 · 已等待 ${seconds} 秒`,
+    musicReady: "配乐已生成",
+    musicTimeout: "配乐生成时间过长，已停止等待，可稍后重试",
+    musicCancel: "停止等待",
+    musicDownload: "下载 MP3",
+    fallbackTitle: "未配置音乐服务",
+    fallbackBody: "当前可以朗读试听歌词，或复制歌词到剪映等工具中搭配音乐。在设置中添加音乐服务后即可一键生成配乐。",
+    fallbackSettings: "前往设置"
   }
 };

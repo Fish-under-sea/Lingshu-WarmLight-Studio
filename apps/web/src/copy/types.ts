@@ -170,4 +170,33 @@ export interface CopyDict {
     longPressTitle: string;
     longPressHint: string;
   };
+  song: {
+    title: string;
+    subtitle: string;
+    ideaLabel: string;
+    ideaPlaceholder: string;
+    styleLabel: string;
+    styles: Record<"festive_gong" | "folk_story" | "catchy_short", { title: string; desc: string }>;
+    generate: string;
+    regenerate: string;
+    needIdea: string;
+    lyricsTitle: string;
+    emptyHint: string;
+    stylePromptLabel: string;
+    copyLyrics: string;
+    readLyrics: string;
+    reasonGenerated: string;
+    reasonMusic: string;
+    musicTitle: string;
+    musicGenerate: string;
+    musicQueued: string;
+    musicRunning: (seconds: number) => string;
+    musicReady: string;
+    musicTimeout: string;
+    musicCancel: string;
+    musicDownload: string;
+    fallbackTitle: string;
+    fallbackBody: string;
+    fallbackSettings: string;
+  };
 }

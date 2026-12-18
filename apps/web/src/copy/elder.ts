@@ -175,5 +175,38 @@ export const ELDER_COPY: CopyDict = {
     exportFailed: "没保存成功，再点一次试试",
     longPressTitle: "存到相册",
     longPressHint: "如果没有自动保存（比如在微信里），用手指按住图片不放，选「保存到相册」。"
+  },
+  song: {
+    title: "编顺口溜配音乐",
+    subtitle: "编几句好记的顺口溜，还能配上音乐",
+    ideaLabel: "想夸什么？",
+    ideaPlaceholder: "比如：我家卤味下午出锅，买 30 块送豆干",
+    styleLabel: "选个调子",
+    styles: {
+      festive_gong: { title: "敲锣打鼓", desc: "热热闹闹，门口放着喊" },
+      folk_story: { title: "唱个小曲", desc: "慢慢悠悠，像拉家常" },
+      catchy_short: { title: "抖音洗脑", desc: "几句话来回唱，好记" }
+    },
+    generate: "帮我编顺口溜",
+    regenerate: "再编一首",
+    needIdea: "先说说想夸什么",
+    lyricsTitle: "编好的顺口溜",
+    emptyHint: "选个调子，说说想夸什么，点下面的大按钮就行。",
+    stylePromptLabel: "音乐是这个味儿",
+    copyLyrics: "复制顺口溜",
+    readLyrics: "念给我听",
+    reasonGenerated: "编了一首",
+    reasonMusic: "配上了音乐",
+    musicTitle: "配上音乐",
+    musicGenerate: "帮我配音乐",
+    musicQueued: "已经交上去了，正在排队…",
+    musicRunning: (seconds) => `正在配音乐，已经等了 ${seconds} 秒，别急`,
+    musicReady: "音乐配好了，点播放听听",
+    musicTimeout: "等太久了，先不等了，过一会儿再试",
+    musicCancel: "不等了",
+    musicDownload: "存下这首歌",
+    fallbackTitle: "还没开通配音乐",
+    fallbackBody: "现在可以先让手机念给你听，或者把顺口溜复制下来，发给孩子帮忙配音乐。想自己配的话，到「设置」里开通。",
+    fallbackSettings: "去设置看看"
   }
 };
