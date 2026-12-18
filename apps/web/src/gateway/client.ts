@@ -21,6 +21,15 @@ import {
 import type { RuntimeMode } from "../components/shell/RuntimeModeBadge";
 import { resolveAuthMode, toCredentials, useByokSettings, type ByokSettings } from "./credentials";
 import { createDemoGateway } from "./demoAdapter";
+import { createDirectGateway, probeDirect } from "./directGateway";
+
+/**
+ * 服务商调用方式：
+ * - proxy（默认，浏览器 / PWA）：经本地无状态代理 /api/v1 转发，绕开浏览器跨域限制；
+ * - direct（安卓 App，构建时设置 VITE_LINGSHU_TRANSPORT=direct）：App 内直接调用服务商。
+ */
+export const GATEWAY_TRANSPORT: "proxy" | "direct" =
+  (import.meta.env.VITE_LINGSHU_TRANSPORT as string | undefined) === "direct" ? "direct" : "proxy";
 
 /** 代理地址：开发期经 Vite 转发到 http://localhost:8787，部署时可用 VITE_LINGSHU_PROXY_BASE 覆盖。 */
 export const PROXY_BASE: string = (import.meta.env.VITE_LINGSHU_PROXY_BASE as string | undefined) ?? "/api/v1";
@@ -149,6 +158,7 @@ export function createBrowserGateway(demo: UnifiedProviderGateway): UnifiedProvi
 
 /** 设置页「测试连接」探针。 */
 export function probeCredentials(ctx: ProviderCallContext): Promise<ProbeResponse> {
+  if (GATEWAY_TRANSPORT === "direct") return probeDirect(ctx);
   return callProxy<ProbeResponse>("/health/probe", ctx, { method: "POST" });
 }
 
@@ -175,7 +185,10 @@ const GatewayContext = createContext<GatewayContextValue | null>(null);
 
 export function GatewayProvider({ children }: { children: ReactNode }) {
   const settings = useByokSettings();
-  const gateway = useMemo(() => createBrowserGateway(createDemoGateway()), []);
+  const gateway = useMemo(
+    () => (GATEWAY_TRANSPORT === "direct" ? createDirectGateway(createDemoGateway()) : createBrowserGateway(createDemoGateway())),
+    []
+  );
   const authMode = resolveAuthMode(settings);
 
   const value = useMemo<GatewayContextValue>(() => {

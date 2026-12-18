@@ -281,7 +281,7 @@ export const STANDARD_COPY: CopyDict = {
   },
   byok: {
     title: "AI 服务",
-    intro: "使用你自己的 API Key（BYOK）。Key 只保存在本机浏览器，经本地代理逐次透传，不会被记录或上传。",
+    intro: "使用你自己的 API Key（BYOK）。Key 只保存在本机，仅在生成时发送给你选择的服务商，不会被记录或上传到其他地方。",
     statusLive: "已连接 AI 服务，正在实时生成",
     statusDemo: "当前为演示模式，生成结果均为内置示例",
     demoSwitch: "离线演示模式",
@@ -330,7 +330,7 @@ export const STANDARD_COPY: CopyDict = {
     title: "隐私与开源合规",
     points: [
       "作品、店铺资料与 API Key 只保存在本机浏览器",
-      "本地代理逐次透传 Key，不记录、不落盘",
+      "Key 只发送给你选择的服务商，不记录、不落盘",
       "全部依赖为 MIT / Apache 等宽松许可证，零 AGPL / GPL 代码",
       "演示内容一律标注「内置示例」，不冒充 AI 生成"
     ],
