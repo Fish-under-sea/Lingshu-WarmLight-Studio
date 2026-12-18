@@ -3,7 +3,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" id="ls-theme-color-light" media="(prefers-color-scheme: light)" content="#EEF0F6" />
+    <meta name="theme-color" id="ls-theme-color-dark" media="(prefers-color-scheme: dark)" content="#07080D" />
+    <meta name="description" content="灵枢-暖光工坊：一句话，生成口播文案、竖屏海报、顺口溜配乐与 15 秒拍摄脚本。" />
     <title>灵枢-暖光工坊</title>
+    <style>
+      html { background: #eef0f6; }
+      html[data-theme="dark"] { background: #07080d; }
+    </style>
+    <script>
+      /* 首帧前同步写入外观属性，杜绝深色系统下首屏闪白，并同步状态栏 theme-color。 */
+      (function () {
+        var root = document.documentElement;
+        function pick(key, allowed, fallback) {
+          var value = window.localStorage.getItem(key);
+          return allowed.indexOf(value) >= 0 ? value : fallback;
+        }
+        function apply(themePref, glass, elder, elderFont) {
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var resolved = themePref === "system" ? (prefersDark ? "dark" : "light") : themePref;
+          var brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+          var isChromium = brands.some(function (b) { return /Chromium/i.test(b.brand); });
+          root.setAttribute("data-theme", resolved);
+          root.setAttribute("data-theme-pref", themePref);
+          root.setAttribute("data-glass", glass);
+          root.setAttribute("data-glass-engine", isChromium ? "refract" : "css");
+          root.setAttribute("data-elder", elder);
+          root.setAttribute("data-elder-font", elderFont);
+          if (themePref !== "system") {
+            var color = resolved === "dark" ? "#07080D" : "#EEF0F6";
+            ["ls-theme-color-light", "ls-theme-color-dark"].forEach(function (id) {
+              var meta = document.getElementById(id);
+              if (meta) meta.setAttribute("content", color);
+            });
+          }
+        }
+        try {
+          apply(
+            pick("lingshu_theme_mode", ["system", "light", "dark"], "system"),
+            pick("lingshu_glass_mode", ["liquid", "frost", "solid"], "liquid"),
+            pick("lingshu_elder_mode", ["on", "off"], "off"),
+            pick("lingshu_elder_font", ["large", "xl"], "large")
+          );
+        } catch (error) {
+          /* 隐私模式等场景下 localStorage 不可用：回退到默认外观，并在控制台留痕。 */
+          console.warn("[lingshu] 外观初始化回退到默认值：", error);
+          apply("system", "liquid", "off", "large");
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
