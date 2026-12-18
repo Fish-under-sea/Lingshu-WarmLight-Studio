@@ -325,5 +325,17 @@ export const ELDER_COPY: CopyDict = {
     hashBody: (capabilities) => `家人发来的链接里带着开通信息：${capabilities}。点「开通」就能用了。`,
     hashConfirm: "开通",
     hashInvalid: "链接里的开通信息不对，请让家人重新发一次"
+  },
+  compliance: {
+    title: "放心用",
+    points: [
+      "做过的东西和钥匙只存在这台手机里",
+      "不会偷偷把你的钥匙传出去",
+      "用的都是正规的开源软件",
+      "例子都会标上「例子」，不骗人"
+    ],
+    open: "看看详细说明",
+    modalTitle: "开源软件说明",
+    version: (v) => `版本 ${v}`
   }
 };

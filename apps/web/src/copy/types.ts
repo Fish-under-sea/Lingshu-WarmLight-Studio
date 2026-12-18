@@ -307,4 +307,11 @@ export interface CopyDict {
     hashConfirm: string;
     hashInvalid: string;
   };
+  compliance: {
+    title: string;
+    points: string[];
+    open: string;
+    modalTitle: string;
+    version: (v: string) => string;
+  };
 }

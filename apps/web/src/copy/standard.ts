@@ -325,5 +325,17 @@ export const STANDARD_COPY: CopyDict = {
     hashBody: (capabilities) => `链接中包含以下服务的配置：${capabilities}。导入后会覆盖本机同类配置。`,
     hashConfirm: "导入",
     hashInvalid: "链接中的配置口令无法识别，已忽略"
+  },
+  compliance: {
+    title: "隐私与开源合规",
+    points: [
+      "作品、店铺资料与 API Key 只保存在本机浏览器",
+      "本地代理逐次透传 Key，不记录、不落盘",
+      "全部依赖为 MIT / Apache 等宽松许可证，零 AGPL / GPL 代码",
+      "演示内容一律标注「内置示例」，不冒充 AI 生成"
+    ],
+    open: "查看第三方声明",
+    modalTitle: "第三方开源声明",
+    version: (v) => `版本 ${v}`
   }
 };
